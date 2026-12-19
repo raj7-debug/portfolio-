@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Raju Ahmed — Software Engineer & Full-Stack Developer.">
+    <meta name="author" content="Raju Ahmed">
+    <meta name="theme-color" content="#070b14">
+
+    <title>Raju Ahmed</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="icon" type="image/x-icon" href="assets/favicon.ico?v=2">
+    <link rel="shortcut icon" type="image/x-icon" href="assets/favicon.ico?v=2">
+
+    <style>
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --brand: #2563eb;
+            --brand-2: #4f46e5;
+            --accent: #06b6d4;
+            --ink: #f8fafc;
+            --muted: #94a3b8;
+            --redirect-ms: 1900ms;
+        }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            font-family: 'Poppins', sans-serif;
+            background: #070b14;
+            color: var(--ink);
+        }
+
+        .scene {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            height: 100svh;
+            display: grid;
+            place-items: center;
+            overflow: hidden;
+            background:
+                radial-gradient(circle at 20% 25%, rgba(37, 99, 235, 0.28), transparent 45%),
+                radial-gradient(circle at 80% 75%, rgba(6, 182, 212, 0.22), transparent 48%),
+                #070b14;
+        }
+
+        /* Kinetic mesh rings */
+        .ring {
+            position: absolute;
+            border-radius: 50%;
+            pointer-events: none;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .ring-a {
+            width: 620px;
+            height: 620px;
+            border-top-color: rgba(6, 182, 212, 0.55);
+            border-right-color: rgba(79, 70, 229, 0.4);
+            animation: spinSlow 18s linear infinite;
+        }
+
+        .ring-b {
+            width: 440px;
+            height: 440px;
+            border-bottom-color: rgba(37, 99, 235, 0.65);
+            animation: spinReverse 12s linear infinite;
+        }
+
+        .spotlight {
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), rgba(37, 99, 235, 0.16), transparent 70%);
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .centerpiece {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 24px;
+            padding: 24px;
+            text-align: center;
+        }
+
+        .monolith {
+            position: relative;
+            width: 148px;
+            height: 174px;
+            border-radius: 34px;
+            padding: 2px;
+            background: linear-gradient(145deg, rgba(6, 182, 212, 0.9), rgba(79, 70, 229, 0.5), rgba(37, 99, 235, 0.9));
+            box-shadow: 0 28px 80px -18px rgba(37, 99, 235, 0.6);
+            animation: popIn 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
+        }
+
+        .monolith img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 32px;
+            display: block;
+            background: #0f172a;
+        }
+
+        .title-wrap {
+            overflow: hidden;
+        }
+
+        h1 {
+            font-size: clamp(2.6rem, 7vw, 5.2rem);
+            font-weight: 800;
+            letter-spacing: -0.045em;
+            line-height: 0.98;
+            background: linear-gradient(110deg, #ffffff 15%, #93c5fd 52%, var(--accent) 95%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: rise 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.08s both;
+        }
+
+        .role-line {
+            margin-top: 10px;
+            font-size: 0.85rem;
+            letter-spacing: 0.28em;
+            text-transform: uppercase;
+            color: var(--muted);
+            animation: fadeUp 0.6s ease 0.18s both;
+        }
+
+        .controls {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            animation: fadeUp 0.6s ease 0.24s both;
+        }
+
+        .enter {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 26px;
+            border-radius: 999px;
+            text-decoration: none;
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: #ffffff;
+            background: linear-gradient(135deg, var(--brand), var(--brand-2));
+            box-shadow: 0 14px 32px -10px rgba(37, 99, 235, 0.75);
+            transition: transform 0.2s ease;
+        }
+
+        .enter:hover {
+            transform: translateY(-2px);
+        }
+
+        .rail {
+            position: fixed;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            height: 3px;
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .rail > span {
+            display: block;
+            height: 100%;
+            transform-origin: left;
+            background: linear-gradient(90deg, var(--brand), var(--brand-2), var(--accent));
+            animation: sweep var(--redirect-ms) cubic-bezier(0.4, 0, 0.2, 1) forwards;
+        }
+
+        /* Exit wipe */
+        .curtain {
+            position: fixed;
+            inset: 0;
+            z-index: 20;
+            background: linear-gradient(135deg, var(--brand), var(--brand-2));
+            transform: translateY(100%);
+            transition: transform 0.36s cubic-bezier(0.7, 0, 0.3, 1);
+            pointer-events: none;
+        }
+
+        .curtain.active {
+            transform: translateY(0);
+        }
+
+        @keyframes popIn {
+            from { opacity: 0; transform: scale(0.86) translateY(14px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        @keyframes rise {
+            from { opacity: 0; transform: translateY(110%); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes sweep {
+            from { transform: scaleX(0); }
+            to { transform: scaleX(1); }
+        }
+
+        @keyframes spinSlow {
+            to { transform: rotate(360deg); }
+        }
+
+        @keyframes spinReverse {
+            to { transform: rotate(-360deg); }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { animation: none !important; transition: none !important; }
+        }
+    </style>
+</head>
+<body>
+    <main class="scene" id="scene">
+        <div class="spotlight" id="spotlight" aria-hidden="true"></div>
+        <div class="ring ring-a" aria-hidden="true"></div>
+        <div class="ring ring-b" aria-hidden="true"></div>
+
+        <div class="centerpiece">
+            <div class="monolith">
+                <img src="image/rajr.avif" alt="Raju Ahmed" onerror="this.src='assets/profile.jpg'">
+            </div>
+
+            <div class="title-wrap">
+                <h1>Raju Ahmed</h1>
+                <p class="role-line">Software &bull; Systems &bull; Craft</p>
+            </div>
+
+            <div class="controls">
+                <a href="main.html" class="enter" id="enterBtn">
+                    Enter <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                </a>
+            </div>
+        </div>
+
+        <div class="rail" aria-hidden="true"><span></span></div>
+    </main>
+
+    <div class="curtain" id="curtain" aria-hidden="true"></div>
+
+    <script>
+        const REDIRECT_MS = 1900;
+        const curtain = document.getElementById("curtain");
+        const scene = document.getElementById("scene");
+        let timer = null;
+        let leaving = false;
+
+        function go() {
+            if (leaving) return;
+            leaving = true;
+            clearTimeout(timer);
+            curtain.classList.add("active");
+            setTimeout(() => { window.location.href = "main.html"; }, 340);
+        }
+
+        function arm() {
+            leaving = false;
+            curtain.classList.remove("active");
+            clearTimeout(timer);
+            timer = setTimeout(go, REDIRECT_MS);
+        }
+
+        scene.addEventListener("pointermove", (e) => {
+            scene.style.setProperty("--mx", `${e.clientX}px`);
+            scene.style.setProperty("--my", `${e.clientY}px`);
+        });
+
+        document.getElementById("enterBtn").addEventListener("click", (e) => {
+            e.preventDefault();
+            go();
+        });
+
+        window.addEventListener("pageshow", () => {
+            if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) arm();
+        });
+    </script>
+</body>
+</html>

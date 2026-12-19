@@ -1,0 +1,2166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Raju Ahmed | Software Engineer, Full-Stack Developer &amp; Data &amp; BI</title>
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- AOS Animation -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+    <link rel="icon" type="image/x-icon" href="assets/favicon.ico?v=2">
+    <link rel="shortcut icon" type="image/x-icon" href="assets/favicon.ico?v=2">
+    
+    <!-- Custom Modern CSS -->
+    <style>
+        :root {
+            --brand-primary: #2563eb;
+            --brand-indigo: #4f46e5;
+            --brand-cyan: #0891b2;
+            --slate-900: #0f172a;
+            --slate-700: #334155;
+            --slate-500: #64748b;
+            --surface-soft: #f0f7ff;
+            --surface-border: rgba(37, 99, 235, 0.14);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: #ffffff;
+            color: var(--slate-700);
+            overflow-x: hidden;
+        }
+        h1, h2, h3, h4, h5, h6, .navbar-brand {
+            font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+            color: var(--slate-900);
+        }
+
+        /* Frosted-Glass Navbar */
+        .glass-navbar {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+            box-shadow: 0 4px 20px rgba(15, 23, 42, 0.04);
+            transition: all 0.3s ease;
+        }
+        .glass-navbar .nav-link {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--slate-700);
+            position: relative;
+            padding: 0.5rem 0.65rem;
+            transition: color 0.2s ease;
+        }
+        .glass-navbar .nav-link:hover,
+        .glass-navbar .nav-link.active {
+            color: var(--brand-primary);
+        }
+        .glass-navbar .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0.65rem;
+            right: 0.65rem;
+            height: 2px;
+            background: linear-gradient(90deg, var(--brand-primary), var(--brand-indigo));
+            border-radius: 2px;
+            transform: scaleX(0);
+            transition: transform 0.25s ease;
+        }
+        .glass-navbar .nav-link:hover::after {
+            transform: scaleX(1);
+        }
+        .navbar-toggler {
+            border: 1px solid rgba(15, 23, 42, 0.12);
+            padding: 0.4rem 0.65rem;
+        }
+        .navbar-toggler:focus {
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
+        }
+        .dropdown-menu {
+            min-width: 170px;
+            border-radius: 12px;
+            border: 1px solid rgba(15, 23, 42, 0.08);
+            box-shadow: 0 12px 30px rgba(15, 23, 42, 0.1);
+            padding: 0.4rem;
+        }
+        .dropdown-item {
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            padding: 0.5rem 0.85rem;
+        }
+        .dropdown-item:hover {
+            background-color: #eff6ff;
+            color: var(--brand-primary);
+        }
+
+        /* Hero Section */
+        .hero-section {
+            min-height: 100vh;
+            padding-top: 105px;
+            padding-bottom: 60px;
+            background: radial-gradient(circle at 12% 20%, rgba(79, 70, 229, 0.10), transparent 40%),
+                        radial-gradient(circle at 88% 15%, rgba(8, 145, 178, 0.11), transparent 38%),
+                        linear-gradient(160deg, #f8fbff 0%, #eef5ff 55%, #ffffff 100%);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+        }
+        .floating-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(55px);
+            opacity: 0.35;
+            pointer-events: none;
+            animation: floatOrb 12s ease-in-out infinite alternate;
+        }
+        .orb-1 {
+            width: 320px;
+            height: 320px;
+            background: #60a5fa;
+            top: -80px;
+            right: -60px;
+        }
+        .orb-2 {
+            width: 260px;
+            height: 260px;
+            background: #818cf8;
+            bottom: -40px;
+            left: -60px;
+            animation-delay: -5s;
+        }
+        @keyframes floatOrb {
+            0% { transform: translateY(0) scale(1); }
+            100% { transform: translateY(25px) scale(1.06); }
+        }
+        .text-gradient {
+            background: linear-gradient(135deg, #1d4ed8 0%, #4f46e5 55%, #0891b2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+          .hero-portrait-wrap {
+      position: relative;
+      display: inline-block;
+      padding: 0;
+      border-radius: 24px;
+      border: none;
+      box-shadow: 0 20px 45px -12px rgba(15, 23, 42, 0.22);
+  }
+
+      .hero-portrait {
+          width: 315px;
+          height: 335px;
+          object-fit: cover;
+          border-radius: 24px;
+          border: none;
+          display: block;
+          background-color: #e0f2fe;
+      }
+
+      @media (max-width: 575.98px) {
+          .hero-portrait {
+              width: 245px;
+              height: 260px;
+          }
+      }
+
+      .floating-badge {
+          position: absolute;
+          bottom: -14px;
+          left: -18px;
+          background: rgba(255, 255, 255, 0.96);
+          backdrop-filter: blur(8px);
+          border: 1px solid rgba(15, 23, 42, 0.08);
+          border-radius: 14px;
+          padding: 0.6rem 1rem;
+          box-shadow: 0 12px 28px rgba(15, 23, 42, 0.12);
+          display: flex;
+          align-items: center;
+          gap: 0.6rem;
+      }
+        .social-icon-btn {
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: #ffffff;
+            color: var(--slate-700);
+            border: 1px solid rgba(15, 23, 42, 0.1);
+            text-decoration: none;
+            transition: all 0.2s ease;
+            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+        }
+        .social-icon-btn:hover {
+            background: var(--brand-primary);
+            color: #ffffff;
+            border-color: var(--brand-primary);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(37, 99, 235, 0.25);
+        }
+
+        /* Stats Strip */
+        .stat-pill-card {
+            background: rgba(255, 255, 255, 0.92);
+            border: 1px solid rgba(37, 99, 235, 0.12);
+            border-radius: 16px;
+            padding: 1rem 1.25rem;
+            box-shadow: 0 6px 20px rgba(15, 23, 42, 0.04);
+            transition: transform 0.2s ease;
+        }
+        .stat-pill-card:hover {
+            transform: translateY(-3px);
+        }
+
+        /* Section Styles */
+        .section-soft {
+            background: linear-gradient(180deg, #f8fbff 0%, #eff6ff 50%, #f8fbff 100%);
+        }
+        .section-eyebrow {
+            display: inline-block;
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--brand-indigo);
+            background: #eef2ff;
+            border: 1px solid #c7d2fe;
+            padding: 0.3rem 0.8rem;
+            border-radius: 999px;
+            margin-bottom: 0.75rem;
+        }
+        .section-title {
+            font-size: 2.15rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            margin-bottom: 0.6rem;
+        }
+        .section-subtitle {
+            color: var(--slate-500);
+            max-width: 660px;
+            margin: 0 auto 2.5rem auto;
+            font-size: 1rem;
+        }
+
+        /* Modern Cards */
+        .modern-card {
+            background: #ffffff;
+            border: 1px solid var(--surface-border);
+            border-radius: 18px;
+            box-shadow: 0 6px 22px rgba(15, 23, 42, 0.045);
+            transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+        }
+        .modern-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 16px 34px rgba(37, 99, 235, 0.12);
+            border-color: rgba(37, 99, 235, 0.32);
+        }
+
+        /* Buttons */
+        .btn-brand {
+            background: linear-gradient(135deg, #2563eb, #4f46e5);
+            color: #ffffff;
+            border: none;
+            font-weight: 600;
+            box-shadow: 0 8px 20px rgba(37, 99, 235, 0.26);
+            transition: all 0.25s ease;
+        }
+        .btn-brand:hover {
+            color: #ffffff;
+            transform: translateY(-2px);
+            box-shadow: 0 12px 26px rgba(79, 70, 229, 0.35);
+        }
+        .btn-outline-brand {
+            background: #ffffff;
+            color: var(--slate-900);
+            border: 1px solid rgba(15, 23, 42, 0.16);
+            font-weight: 600;
+            transition: all 0.25s ease;
+        }
+        .btn-outline-brand:hover {
+            background: #eff6ff;
+            border-color: var(--brand-primary);
+            color: var(--brand-primary);
+            transform: translateY(-2px);
+        }
+
+        /* About Portrait */
+        .about-frame {
+            border-radius: 24px;
+            padding: 8px;
+            background: linear-gradient(135deg, #3b82f6, #6366f1);
+            box-shadow: 0 18px 40px rgba(37, 99, 235, 0.2);
+            display: inline-block;
+        }
+        .about-frame img {
+            width: 280px;
+            height: 290px;
+            object-fit: cover;
+            border-radius: 18px;
+            display: block;
+            background-color: #dbeafe;
+        }
+
+        /* Resume CTA Banner */
+        .resume-banner {
+            background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 55%, #0891b2 100%);
+            border-radius: 22px;
+            color: #ffffff;
+            box-shadow: 0 18px 40px rgba(37, 99, 235, 0.24);
+        }
+
+        /* Skill Badges */
+        .skill-badge {
+            display: inline-block;
+            padding: 0.35rem 0.7rem;
+            margin: 0.2rem 0.15rem;
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: #1e40af;
+            background-color: #eff6ff;
+            border: 1px solid #bfdbfe;
+            border-radius: 999px;
+            transition: all 0.2s ease;
+        }
+        .skill-badge:hover {
+            background-color: #dbeafe;
+            border-color: #93c5fd;
+        }
+        .icon-tile {
+            width: 46px;
+            height: 46px;
+            border-radius: 12px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            flex-shrink: 0;
+        }
+
+        /* Project Filters */
+        .filter-btn {
+            border-radius: 999px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            padding: 0.45rem 1.15rem;
+            border: 1px solid rgba(37, 99, 235, 0.2);
+            background: #ffffff;
+            color: var(--slate-700);
+            transition: all 0.2s ease;
+        }
+        .filter-btn:hover {
+            border-color: var(--brand-primary);
+            color: var(--brand-primary);
+        }
+        .filter-btn.active {
+            background: linear-gradient(135deg, #2563eb, #4f46e5);
+            color: #ffffff;
+            border-color: transparent;
+            box-shadow: 0 6px 16px rgba(37, 99, 235, 0.25);
+        }
+
+        /* Browser-Frame Preview Styling */
+        .browser-frame {
+            border-radius: 17px 17px 0 0;
+            overflow: hidden;
+            border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+            background: #f1f5f9;
+        }
+        .browser-bar {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            padding: 0.45rem 0.75rem;
+            background: #e2e8f0;
+            border-bottom: 1px solid rgba(15, 23, 42, 0.06);
+        }
+        .browser-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            display: inline-block;
+        }
+        .browser-dot.red { background: #ef4444; }
+        .browser-dot.amber { background: #f59e0b; }
+        .browser-dot.green { background: #22c55e; }
+        .browser-url {
+            margin-left: 0.35rem;
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 999px;
+            padding: 0.1rem 0.65rem;
+            font-size: 0.66rem;
+            color: #475569;
+            font-weight: 500;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            flex: 1;
+        }
+        .card-img-wrapper {
+            position: relative;
+            overflow: hidden;
+            height: 185px;
+            width: 100%;
+            background: linear-gradient(135deg, #dbeafe, #e0e7ff);
+            cursor: pointer;
+        }
+        .project-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+        .project-img.fit-contain {
+            object-fit: contain;
+            background: #ffffff;
+            padding: 6px;
+        }
+        .modern-card:hover .project-img {
+            transform: scale(1.06);
+        }
+
+        /* Custom Fallback Preview: PhishGuard */
+        .fallback-phishguard {
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 50% 0%, rgba(14, 165, 233, 0.16), transparent 60%), #0d1117;
+            background-image: linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                              linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 16px 16px;
+            color: #f8fafc;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 0.9rem;
+            text-align: center;
+        }
+        .fallback-phishguard .pg-title {
+            font-size: 0.88rem;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 0.6rem;
+        }
+        .fallback-phishguard .pg-tracks {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.45rem;
+            width: 100%;
+            max-width: 260px;
+        }
+        .fallback-phishguard .pg-card {
+            background: #161b22;
+            border: 1px solid #30363d;
+            border-radius: 8px;
+            padding: 0.45rem 0.35rem;
+            font-size: 0.62rem;
+            font-weight: 700;
+            color: #38bdf8;
+        }
+        .fallback-phishguard .pg-card span {
+            display: block;
+            font-weight: 400;
+            font-size: 0.54rem;
+            color: #94a3b8;
+            margin-top: 2px;
+        }
+
+        /* Custom Fallback Preview: MediWard */
+        .fallback-mediward {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 55%, #e0f2fe 100%);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1rem;
+            gap: 0.65rem;
+        }
+        .fallback-mediward .mw-pill {
+            display: inline-block;
+            background: #e0f2fe;
+            color: #0284c7;
+            font-size: 0.56rem;
+            font-weight: 700;
+            padding: 0.15rem 0.45rem;
+            border-radius: 999px;
+            margin-bottom: 0.3rem;
+        }
+        .fallback-mediward .mw-title {
+            font-size: 0.92rem;
+            font-weight: 800;
+            color: #0f172a;
+            line-height: 1.15;
+            margin-bottom: 0.35rem;
+        }
+        .fallback-mediward .mw-title span {
+            color: #0284c7;
+        }
+        .fallback-mediward .mw-badge {
+            background: #ffffff;
+            border: 1px solid #bfdbfe;
+            border-radius: 10px;
+            padding: 0.45rem 0.55rem;
+            box-shadow: 0 6px 14px rgba(15, 23, 42, 0.08);
+            text-align: center;
+            flex-shrink: 0;
+        }
+
+        /* Vertical Experience Timeline */
+        .timeline {
+            position: relative;
+            padding-left: 2rem;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        .timeline::before {
+            content: '';
+            position: absolute;
+            top: 8px;
+            bottom: 8px;
+            left: 9px;
+            width: 3px;
+            background: linear-gradient(180deg, #2563eb, #4f46e5, #06b6d4);
+            border-radius: 3px;
+            opacity: 0.35;
+        }
+        .timeline-item {
+            position: relative;
+            margin-bottom: 1.75rem;
+        }
+        .timeline-item:last-child {
+            margin-bottom: 0;
+        }
+        .timeline-dot {
+            position: absolute;
+            left: -2rem;
+            top: 1.4rem;
+            width: 21px;
+            height: 21px;
+            border-radius: 50%;
+            background: #ffffff;
+            border: 4px solid var(--brand-primary);
+            box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.14);
+        }
+
+        /* Honours Banner */
+        .honours-banner {
+            background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #312e81 100%);
+            border-radius: 20px;
+            color: #ffffff;
+            box-shadow: 0 18px 40px rgba(15, 23, 42, 0.22);
+        }
+
+        /* Modal Preview Image */
+        .modal-preview-wrap {
+            max-height: 280px;
+            overflow: hidden;
+            border-radius: 12px;
+            border: 1px solid rgba(15, 23, 42, 0.1);
+            background: #f1f5f9;
+        }
+        .modal-preview-wrap img {
+            width: 100%;
+            height: 260px;
+            object-fit: cover;
+        }
+
+        /* Footer */
+        .footer-modern {
+            background: #0f172a;
+            color: #cbd5e1;
+        }
+        .footer-modern h5 {
+            color: #ffffff;
+        }
+        .footer-modern a {
+            color: #cbd5e1;
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+        .footer-modern a:hover {
+            color: #60a5fa;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Frosted-Glass Navbar -->
+    <nav class="navbar navbar-expand-lg glass-navbar fixed-top py-2">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center gap-2 fw-bold fs-5" href="#banner">
+                <img src="image/ra.png" alt="Raju Ahmed" style="width: 38px; height: 38px; border-radius: 50%; object-fit: cover; border: 2px solid #2563eb;" onerror="this.src='https://placehold.co/80x80/2563eb/ffffff?text=RA'">
+                <span data-translate="brand">Raju Ahmed</span>
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <i class="fas fa-bars text-dark"></i>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#banner"><span data-translate="nav_intro">Intro</span></a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#about"><span data-translate="nav_about">About</span></a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#resume"><span data-translate="nav_resume">Resume</span></a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#skills"><span data-translate="nav_skills">Skills</span></a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#projects"><span data-translate="nav_projects">Projects</span></a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#work-experience"><span data-translate="nav_experience">Experience</span></a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#certificates"><span data-translate="nav_certificates">Certificates</span></a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contact"><span data-translate="nav_contact">Contact</span></a>
+                    </li>
+
+                    <!-- Language Dropdown -->
+                    <li class="nav-item dropdown ms-lg-1">
+                        <a class="nav-link dropdown-toggle" href="#" id="languageDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <i class="fas fa-globe me-1 text-primary"></i>
+                            <span data-translate="nav_language">English</span>
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="languageDropdown">
+                            <li><a class="dropdown-item" href="#" onclick="switchLanguage('en'); return false;" data-translate="lang_english">English</a></li>
+                            <li><a class="dropdown-item" href="#" onclick="switchLanguage('bn'); return false;" data-translate="lang_bangla">বাংলা</a></li>
+                            <li><a class="dropdown-item" href="#" onclick="switchLanguage('mal'); return false;" data-translate="lang_malay">Bahasa Melayu</a></li>
+                            <li><a class="dropdown-item" href="#" onclick="switchLanguage('sp'); return false;" data-translate="lang_spanish">Español</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero / Banner Section -->
+    <section id="banner" class="hero-section">
+        <div class="floating-orb orb-1"></div>
+        <div class="floating-orb orb-2"></div>
+
+        <div class="container position-relative" style="z-index: 1;">
+            <div class="row align-items-center g-5">
+                <!-- Left Column: Intro -->
+                <div class="col-lg-7 text-center text-lg-start" data-aos="fade-right" data-aos-duration="900">
+                    <span class="badge rounded-pill bg-white text-primary border border-primary border-opacity-25 px-3 py-2 mb-3 shadow-sm fw-semibold">
+                        <i class="fas fa-location-dot text-primary me-1"></i> Bristol, United Kingdom &bull; Graduate Route Visa
+                    </span>
+
+                    <h1 class="display-4 fw-extrabold mb-2" data-translate="banner_title">
+                        Hi, I'm <span class="text-gradient">Raju Ahmed</span>
+                    </h1>
+
+                    <p class="fs-5 fw-semibold text-primary mb-3">
+                        Software Engineer &bull; Full-Stack Web Developer &bull; Data &amp; BI
+                    </p>
+
+                    <p class="lead text-secondary mb-4 mx-auto mx-lg-0" style="max-width: 600px; font-size: 1.06rem;" data-translate="banner_description">
+                        MSc Information Technology (Merit) graduate from UWE Bristol and 2:1 BSc graduate from Taylor's University. I build scalable full-stack web applications, RESTful APIs, secure backend systems, and interactive BI dashboards.
+                    </p>
+
+                    <div class="d-flex flex-wrap justify-content-center justify-content-lg-start gap-3 mb-4">
+                        <a href="#projects" class="btn btn-brand btn-lg rounded-pill px-4 py-3" data-translate="banner_projects_button">
+                            <i class="fas fa-rocket me-2"></i>View Projects
+                        </a>
+                        <a href="#contact" class="btn btn-outline-brand btn-lg rounded-pill px-4 py-3" data-translate="banner_button">
+                            <i class="fas fa-paper-plane me-2"></i>Let's Connect
+                        </a>
+                    </div>
+
+                    <!-- Quick Social Links -->
+                    <div class="d-flex flex-wrap justify-content-center justify-content-lg-start gap-2">
+                        <a href="mailto:rehanraj2812@gmail.com" class="social-icon-btn" title="Email" aria-label="Email"><i class="fas fa-envelope"></i></a>
+                        <a href="tel:+447352843003" class="social-icon-btn" title="Phone" aria-label="Phone"><i class="fas fa-phone"></i></a>
+                        <a href="https://linkedin.com/in/raju-ahmed-5143ba241" target="_blank" rel="noopener noreferrer" class="social-icon-btn" title="LinkedIn" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="https://github.com/raj7-debug" target="_blank" rel="noopener noreferrer" class="social-icon-btn" title="GitHub" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                        <a href="https://rajuahmed-portfolio.netlify.app" target="_blank" rel="noopener noreferrer" class="social-icon-btn" title="Live Portfolio" aria-label="Live Portfolio"><i class="fas fa-globe"></i></a>
+                    </div>
+                </div>
+
+                <!-- Right Column: Framed Portrait -->
+                <div class="col-lg-5 text-center" data-aos="zoom-in" data-aos-duration="1000">
+                    <div class="hero-portrait-wrap">
+                        <img src="image/rajj.png" alt="Raju Ahmed" class="hero-portrait" onerror="this.src='https://placehold.co/400x420/2563eb/ffffff?text=Raju+Ahmed'">
+                        <div class="floating-badge">
+                            <span class="icon-tile bg-primary bg-opacity-10 text-primary" style="width: 38px; height: 38px; font-size: 1rem;">
+                                <i class="fas fa-graduation-cap"></i>
+                            </span>
+                            <div class="text-start lh-sm">
+                                <div class="fw-bold text-dark small">MSc IT (Merit)</div>
+                                <div class="text-muted" style="font-size: 0.72rem;">UWE Bristol</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stats Strip -->
+            <div class="row g-3 mt-5 pt-2" data-aos="fade-up" data-aos-delay="150">
+                <div class="col-6 col-lg-3">
+                    <div class="stat-pill-card text-center">
+                        <div class="fs-5 fw-extrabold text-primary">MSc IT (Merit)</div>
+                        <div class="small text-muted">UWE Bristol &bull; 2025–2026</div>
+                    </div>
+                </div>
+                <div class="col-6 col-lg-3">
+                    <div class="stat-pill-card text-center">
+                        <div class="fs-5 fw-extrabold text-success">Grade A</div>
+                        <div class="small text-muted">16-Week SE Internship</div>
+                    </div>
+                </div>
+                <div class="col-6 col-lg-3">
+                    <div class="stat-pill-card text-center">
+                        <div class="fs-5 fw-extrabold text-warning">Gold Award</div>
+                        <div class="small text-muted">InnoFest 2024</div>
+                    </div>
+                </div>
+                <div class="col-6 col-lg-3">
+                    <div class="stat-pill-card text-center">
+                        <div class="fs-5 fw-extrabold text-info">Full-Stack &amp; BI</div>
+                        <div class="small text-muted">Web, Cloud &amp; Data</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About & Education Section -->
+    <section id="about" class="py-5 bg-white">
+        <div class="container py-4">
+            <div class="text-center mb-5" data-aos="fade-up">
+                <span class="section-eyebrow">About &amp; Education</span>
+                <h2 class="section-title" data-translate="about_title">About Me</h2>
+                <p class="section-subtitle">Strong academic credentials paired with real-world software delivery, security awareness, and BI analytics.</p>
+            </div>
+
+            <div class="row align-items-center g-5">
+                <div class="col-lg-4 text-center" data-aos="zoom-in" data-aos-duration="900">
+                    <div class="about-frame">
+                        <img src="image/ra.png" alt="Raju Ahmed Portrait" onerror="this.src='https://placehold.co/400x420/4f46e5/ffffff?text=RA'">
+                    </div>
+                </div>
+
+                <div class="col-lg-8" data-aos="fade-left" data-aos-delay="100">
+                    <p class="fs-5 text-dark fw-medium mb-3" data-translate="about_paragraph_1">
+                        I am an <strong>MSc Information Technology (Merit)</strong> graduate from the University of the West of England, Bristol, with a <strong>2:1 BSc in IT (Business Intelligence and Analytics)</strong> from Taylor's University (<strong>Dean's List 3&times;</strong>).
+                    </p>
+                    <p class="text-secondary mb-4" data-translate="about_paragraph_2">
+                        With a 16-week Software Engineer Internship completed at <strong>Grade A (Distinction)</strong>, I have built and shipped full-stack web applications, RESTful APIs, secure backend features, and payment integrations using React, Next.js, PHP/Laravel, JavaScript, and SQL. I also bring experience in Power BI, Tableau, AWS, and cybersecurity.
+                    </p>
+
+                    <div class="row g-3 mb-4">
+                        <div class="col-md-6">
+                            <div class="modern-card p-3 h-100">
+                                <div class="d-flex align-items-start gap-3">
+                                    <span class="icon-tile bg-primary bg-opacity-10 text-primary"><i class="fas fa-graduation-cap"></i></span>
+                                    <div>
+                                        <h6 class="fw-bold mb-1">MSc Information Technology (Merit)</h6>
+                                        <div class="small text-primary fw-semibold">UWE Bristol, UK</div>
+                                        <div class="small text-muted">Sep 2025 – Sep 2026</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="modern-card p-3 h-100">
+                                <div class="d-flex align-items-start gap-3">
+                                    <span class="icon-tile bg-info bg-opacity-10 text-info"><i class="fas fa-chart-line"></i></span>
+                                    <div>
+                                        <h6 class="fw-bold mb-1">BSc IT (Business Intelligence &amp; Analytics)</h6>
+                                        <div class="small text-info fw-semibold">Taylor's University &bull; 2:1 (Dean's List 3&times;)</div>
+                                        <div class="small text-muted">2022 – 2025</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="d-flex flex-wrap align-items-center gap-2">
+                        <span class="fw-semibold text-dark small me-1"><i class="fas fa-language text-primary me-1"></i>Languages:</span>
+                        <span class="skill-badge">English (Fluent)</span>
+                        <span class="skill-badge">Bengali (Native)</span>
+                        <span class="skill-badge">Hindi</span>
+                        <span class="skill-badge">Urdu</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Resume CTA Section -->
+    <section id="resume" class="py-5 section-soft">
+        <div class="container py-2">
+            <div class="resume-banner p-4 p-md-5 text-center text-md-start" data-aos="zoom-in">
+                <div class="row align-items-center g-4">
+                    <div class="col-md-8">
+                        <span class="badge bg-white bg-opacity-25 text-white rounded-pill px-3 py-1 mb-2 fw-semibold">Updated 2026 CV</span>
+                        <h2 class="fw-bold text-white mb-2" data-translate="section_resume_title">Download My Resume</h2>
+                        <p class="text-white text-opacity-75 mb-0">
+                            View the full PDF summary of my MSc Information Technology (Merit), software engineering internship, projects, certifications, and technical stack.
+                        </p>
+                    </div>
+                    <div class="col-md-4 text-md-end">
+                        <a href="assets/Raju Ahmed – CV.pdf" target="_blank" class="btn btn-light btn-lg rounded-pill px-4 py-3 fw-bold text-primary shadow-sm">
+                            <i class="fas fa-download me-2"></i>
+                            <span data-translate="download_resume">Download Resume (PDF)</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section (3x2 Grid) -->
+    <section id="skills" class="py-5 bg-white">
+        <div class="container py-4">
+            <div class="text-center mb-5" data-aos="fade-up">
+                <span class="section-eyebrow">Capabilities</span>
+                <h2 class="section-title" data-translate="skills_title">Technical Skills</h2>
+                <p class="section-subtitle">A versatile toolkit spanning full-stack web engineering, BI analytics, cloud security, and IT support.</p>
+            </div>
+
+            <div class="row g-4">
+                <!-- 1. Languages & Web -->
+                <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="50">
+                    <div class="modern-card p-4 h-100">
+                        <div class="d-flex align-items-center gap-3 mb-3">
+                            <span class="icon-tile bg-primary bg-opacity-10 text-primary"><i class="fas fa-code"></i></span>
+                            <h5 class="mb-0 fw-bold fs-6" data-translate="frontend_title">Languages &amp; Web</h5>
+                        </div>
+                        <div>
+                            <span class="skill-badge">JavaScript</span>
+                            <span class="skill-badge">HTML5</span>
+                            <span class="skill-badge">CSS3</span>
+                            <span class="skill-badge">React.js</span>
+                            <span class="skill-badge">Next.js</span>
+                            <span class="skill-badge">Node.js</span>
+                            <span class="skill-badge">PHP</span>
+                            <span class="skill-badge">Laravel</span>
+                            <span class="skill-badge">Flutter</span>
+                            <span class="skill-badge">SQL</span>
+                            <span class="skill-badge">PWA</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2. Databases & Data / BI -->
+                <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="modern-card p-4 h-100">
+                        <div class="d-flex align-items-center gap-3 mb-3">
+                            <span class="icon-tile bg-info bg-opacity-10 text-info"><i class="fas fa-database"></i></span>
+                            <h5 class="mb-0 fw-bold fs-6" data-translate="backend_title">Databases &amp; Data / BI</h5>
+                        </div>
+                        <div>
+                            <span class="skill-badge">MySQL</span>
+                            <span class="skill-badge">MongoDB</span>
+                            <span class="skill-badge">Firebase</span>
+                            <span class="skill-badge">Power BI</span>
+                            <span class="skill-badge">Tableau</span>
+                            <span class="skill-badge">Data Analysis</span>
+                            <span class="skill-badge">Data Visualisation</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3. APIs & Integration -->
+                <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="150">
+                    <div class="modern-card p-4 h-100">
+                        <div class="d-flex align-items-center gap-3 mb-3">
+                            <span class="icon-tile bg-success bg-opacity-10 text-success"><i class="fas fa-plug"></i></span>
+                            <h5 class="mb-0 fw-bold fs-6">APIs &amp; Integration</h5>
+                        </div>
+                        <div>
+                            <span class="skill-badge">RESTful APIs</span>
+                            <span class="skill-badge">GraphQL</span>
+                            <span class="skill-badge">API Integration</span>
+                            <span class="skill-badge">Payment Gateways</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4. Cloud & Security -->
+                <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="modern-card p-4 h-100">
+                        <div class="d-flex align-items-center gap-3 mb-3">
+                            <span class="icon-tile bg-danger bg-opacity-10 text-danger"><i class="fas fa-shield-alt"></i></span>
+                            <h5 class="mb-0 fw-bold fs-6" data-translate="cloud_security_title">Cloud &amp; Security</h5>
+                        </div>
+                        <div>
+                            <span class="skill-badge">AWS (EC2, S3, RDS, ECS)</span>
+                            <span class="skill-badge">Google Cloud Console</span>
+                            <span class="skill-badge">Secure Coding</span>
+                            <span class="skill-badge">Auth &amp; Access Control</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 5. Tools & Practices -->
+                <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="250">
+                    <div class="modern-card p-4 h-100">
+                        <div class="d-flex align-items-center gap-3 mb-3">
+                            <span class="icon-tile bg-warning bg-opacity-10 text-warning"><i class="fas fa-tools"></i></span>
+                            <h5 class="mb-0 fw-bold fs-6" data-translate="tools_title">Tools &amp; Practices</h5>
+                        </div>
+                        <div>
+                            <span class="skill-badge">Git / GitHub</span>
+                            <span class="skill-badge">Jira</span>
+                            <span class="skill-badge">VS Code</span>
+                            <span class="skill-badge">Android Studio</span>
+                            <span class="skill-badge">Agile</span>
+                            <span class="skill-badge">SDLC</span>
+                            <span class="skill-badge">Project Management</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 6. IT Support & Business -->
+                <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="300">
+                    <div class="modern-card p-4 h-100">
+                        <div class="d-flex align-items-center gap-3 mb-3">
+                            <span class="icon-tile bg-secondary bg-opacity-10 text-secondary"><i class="fas fa-headset"></i></span>
+                            <h5 class="mb-0 fw-bold fs-6" data-translate="it_support_title">IT Support &amp; Business</h5>
+                        </div>
+                        <div>
+                            <span class="skill-badge">Troubleshooting</span>
+                            <span class="skill-badge">User Training</span>
+                            <span class="skill-badge">Mews Front-Office</span>
+                            <span class="skill-badge">Customer Support</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Projects Section (All 8 Projects with Browser Frames & Fallbacks) -->
+    <section id="projects" class="py-5 section-soft">
+        <div class="container py-4">
+            <div class="text-center mb-4" data-aos="fade-up">
+                <span class="section-eyebrow">Portfolio</span>
+                <h2 class="section-title" data-translate="projects_title">Featured Projects</h2>
+                <p class="section-subtitle mb-4">Click any project preview or <strong>View Details</strong> to inspect its full screenshot, highlights, and tech stack.</p>
+
+                <!-- Interactive Filter Tabs -->
+                <div class="d-flex flex-wrap justify-content-center gap-2 mb-5">
+                    <button type="button" class="filter-btn active" data-filter="all">All</button>
+                    <button type="button" class="filter-btn" data-filter="academic">MSc / Academic</button>
+                    <button type="button" class="filter-btn" data-filter="fullstack">Full-Stack</button>
+                    <button type="button" class="filter-btn" data-filter="security">Security</button>
+                </div>
+            </div>
+
+            <div class="row g-4">
+                <!-- 1. PhishGuard -->
+                <div class="col-md-6 col-lg-4 project-item" data-categories="academic security" data-aos="fade-up" data-aos-delay="50">
+                    <div class="modern-card h-100 d-flex flex-column">
+                        <div class="browser-frame">
+                            <div class="browser-bar">
+                                <span class="browser-dot red"></span>
+                                <span class="browser-dot amber"></span>
+                                <span class="browser-dot green"></span>
+                                <span class="browser-url">raj7-debug.github.io/phishguard/</span>
+                            </div>
+                            <div class="card-img-wrapper" onclick="openProjectModal('phishguard')">
+                                <img src="image/phishguard.png" class="project-img" alt="PhishGuard" onerror="this.classList.add('d-none'); this.nextElementSibling.classList.remove('d-none');">
+                                <div class="fallback-phishguard d-none">
+                                    <div class="pg-title"><span style="color:#38bdf8;">Identify the Threat.</span> <span style="color:#f43f5e;">Protect the System.</span></div>
+                                    <div class="pg-tracks">
+                                        <div class="pg-card">University Student<span>Portal alerts &amp; scams</span></div>
+                                        <div class="pg-card">Elderly Citizen<span>Banking &amp; tax scams</span></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-body p-4 d-flex flex-column">
+                            <span class="badge bg-primary bg-opacity-10 text-primary align-self-start mb-2 rounded-pill px-3">MSc Dissertation</span>
+                            <h5 class="card-title fw-bold mb-2">PhishGuard</h5>
+                            <p class="card-text text-secondary small flex-grow-1">
+                                Adaptive phishing training platform with behavioural telemetry and separate tracks for students &amp; older adults.
+                            </p>
+                            <div class="mb-3">
+                                <span class="skill-badge">HTML</span>
+                                <span class="skill-badge">CSS</span>
+                                <span class="skill-badge">JavaScript</span>
+                            </div>
+                            <div class="d-flex gap-2">
+                                <button type="button" class="btn btn-outline-brand btn-sm rounded-pill flex-grow-1" onclick="openProjectModal('phishguard')">View Details</button>
+                                <a href="https://raj7-debug.github.io/phishguard/" target="_blank" rel="noopener noreferrer" class="btn btn-brand btn-sm rounded-pill px-3" title="Live Demo"><i class="fas fa-arrow-up-right-from-square"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2. MediWard Hospital -->
+                <div class="col-md-6 col-lg-4 project-item" data-categories="academic fullstack security" data-aos="fade-up" data-aos-delay="100">
+                    <div class="modern-card h-100 d-flex flex-column">
+                        <div class="browser-frame">
+                            <div class="browser-bar">
+                                <span class="browser-dot red"></span>
+                                <span class="browser-dot amber"></span>
+                                <span class="browser-dot green"></span>
+                                
+                            </div>
+                            <div class="card-img-wrapper" onclick="openProjectModal('mediward')">
+                                <img src="image/medi.png" class="project-img" alt="MediWard Hospital" onerror="this.classList.add('d-none'); this.nextElementSibling.classList.remove('d-none');">
+                                <div class="fallback-mediward d-none">
+                                    <div>
+                                        <span class="mw-pill">Next-Gen Ward Mgmt</span>
+                                        <div class="mw-title">Smarter Care.<br><span>Intelligence Driven.</span></div>
+                                    </div>
+                                    <div class="mw-badge">
+                                        <div class="fw-extrabold text-success" style="font-size: 0.9rem;">99.9%</div>
+                                        <div class="text-muted" style="font-size: 0.54rem;">Accuracy</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-body p-4 d-flex flex-column">
+                            <span class="badge bg-info bg-opacity-10 text-info align-self-start mb-2 rounded-pill px-3">MSc IT Project Mgmt</span>
+                            <h5 class="card-title fw-bold mb-2">MediWard Hospital</h5>
+                            <p class="card-text text-secondary small flex-grow-1">
+                                Project Manager &amp; Front-End Dev. Ward management system with AI clinical insights UI and AES-256 patient sign-up.
+                            </p>
+                            <div class="mb-3">
+                                <span class="skill-badge">React</span>
+                                <span class="skill-badge">Jira</span>
+                                <span class="skill-badge">AES-256</span>
+                            </div>
+                            <div class="d-flex gap-2">
+                                <button type="button" class="btn btn-outline-brand btn-sm rounded-pill flex-grow-1" onclick="openProjectModal('mediward')">View Details</button>
+                                <a href="https://mediwardapp.vercel.app" target="_blank" rel="noopener noreferrer" class="btn btn-brand btn-sm rounded-pill px-3" title="Live Demo"><i class="fas fa-arrow-up-right-from-square"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3. Cyber Patrol -->
+                <div class="col-md-6 col-lg-4 project-item" data-categories="academic fullstack security" data-aos="fade-up" data-aos-delay="150">
+                    <div class="modern-card h-100 d-flex flex-column">
+                        <div class="browser-frame">
+                            <div class="browser-bar">
+                                <span class="browser-dot red"></span>
+                                <span class="browser-dot amber"></span>
+                                <span class="browser-dot green"></span>
+                                
+                            </div>
+                            <div class="card-img-wrapper" onclick="openProjectModal('cyberpatrol')">
+                                <img src="image/cyb.png" class="project-img fit-contain" alt="Cyber Patrol" onerror="this.src='https://placehold.co/600x360/d97706/ffffff?text=Cyber+Patrol+%7C+Gold+Award'">
+                            </div>
+                        </div>
+                        <div class="card-body p-4 d-flex flex-column">
+                            <span class="badge bg-warning bg-opacity-25 text-dark align-self-start mb-2 rounded-pill px-3"><i class="fas fa-trophy text-warning me-1"></i>InnoFest Gold Award</span>
+                            <h5 class="card-title fw-bold mb-2" data-translate="cyber_patrol_title">Cyber Patrol</h5>
+                            <p class="card-text text-secondary small flex-grow-1" data-translate="cyber_patrol_description">
+                                BSc Capstone (Grade A). Gamified cybersecurity education mobile app for teenagers using Flutter, Laravel, and MySQL.
+                            </p>
+                            <div class="mb-3">
+                                <span class="skill-badge">Flutter</span>
+                                <span class="skill-badge">Laravel</span>
+                                <span class="skill-badge">MySQL</span>
+                            </div>
+                            <button type="button" class="btn btn-outline-brand btn-sm rounded-pill w-100" onclick="openProjectModal('cyberpatrol')">View Details</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4. Nasi Kandar WAP -->
+                <div class="col-md-6 col-lg-4 project-item" data-categories="fullstack" data-aos="fade-up" data-aos-delay="50">
+                    <div class="modern-card h-100 d-flex flex-column">
+                        <div class="browser-frame">
+                            <div class="browser-bar">
+                                <span class="browser-dot red"></span>
+                                <span class="browser-dot amber"></span>
+                                <span class="browser-dot green"></span>
+                                
+                            </div>
+                            <div class="card-img-wrapper" onclick="openProjectModal('nasikandar')">
+                                <img src="image/nasi.png" class="project-img" alt="Nasi Kandar WAP" onerror="this.src='https://placehold.co/600x360/0f766e/ffffff?text=Nasi+Kandar+WAP'">
+                            </div>
+                        </div>
+                        <div class="card-body p-4 d-flex flex-column">
+                            <span class="badge bg-success bg-opacity-10 text-success align-self-start mb-2 rounded-pill px-3">Conebyte Internship</span>
+                            <h5 class="card-title fw-bold mb-2" data-translate="nasi_kandar_title">Nasi Kandar WAP</h5>
+                            <p class="card-text text-secondary small flex-grow-1" data-translate="nasi_kandar_description">
+                                Multilingual food delivery PWA with Arabic/Malay/English chatbot and API-driven article feed refreshing every 5 hours.
+                            </p>
+                            <div class="mb-3">
+                                <span class="skill-badge">PWA</span>
+                                <span class="skill-badge">JavaScript</span>
+                                <span class="skill-badge">REST API</span>
+                            </div>
+                            <button type="button" class="btn btn-outline-brand btn-sm rounded-pill w-100" onclick="openProjectModal('nasikandar')">View Details</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 5. Hxred Wallet System -->
+                <div class="col-md-6 col-lg-4 project-item" data-categories="fullstack" data-aos="fade-up" data-aos-delay="100">
+                    <div class="modern-card h-100 d-flex flex-column">
+                        <div class="browser-frame">
+                            <div class="browser-bar">
+                                <span class="browser-dot red"></span>
+                                <span class="browser-dot amber"></span>
+                                <span class="browser-dot green"></span>
+                                
+                            </div>
+                            <div class="card-img-wrapper" onclick="openProjectModal('hxred')">
+                                <img src="image/hxr.png" class="project-img" alt="Hxred Wallet System" onerror="this.src='https://placehold.co/600x360/059669/ffffff?text=Hxred+Wallet+System'">
+                            </div>
+                        </div>
+                        <div class="card-body p-4 d-flex flex-column">
+                            <span class="badge bg-success bg-opacity-10 text-success align-self-start mb-2 rounded-pill px-3">Conebyte Internship</span>
+                            <h5 class="card-title fw-bold mb-2" data-translate="hxred_wallet_title">Hxred Wallet System</h5>
+                            <p class="card-text text-secondary small flex-grow-1" data-translate="hxred_wallet_description">
+                                Educational e-wallet with real-time budget tracking, payment gateway integration, and spending analytics.
+                            </p>
+                            <div class="mb-3">
+                                <span class="skill-badge">PHP/Laravel</span>
+                                <span class="skill-badge">Payment API</span>
+                                <span class="skill-badge">MySQL</span>
+                            </div>
+                            <button type="button" class="btn btn-outline-brand btn-sm rounded-pill w-100" onclick="openProjectModal('hxred')">View Details</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 6. NGO Project -->
+                <div class="col-md-6 col-lg-4 project-item" data-categories="fullstack security" data-aos="fade-up" data-aos-delay="150">
+                    <div class="modern-card h-100 d-flex flex-column">
+                        <div class="browser-frame">
+                            <div class="browser-bar">
+                                <span class="browser-dot red"></span>
+                                <span class="browser-dot amber"></span>
+                                <span class="browser-dot green"></span>
+                                
+                            </div>
+                            <div class="card-img-wrapper" onclick="openProjectModal('ngo')">
+                                <img src="image/ngo.png" class="project-img" alt="NGO Project" onerror="this.src='https://placehold.co/600x360/2563eb/ffffff?text=NGO+Project'">
+                            </div>
+                        </div>
+                        <div class="card-body p-4 d-flex flex-column">
+                            <span class="badge bg-success bg-opacity-10 text-success align-self-start mb-2 rounded-pill px-3">Conebyte Internship</span>
+                            <h5 class="card-title fw-bold mb-2" data-translate="ngo_project_title">NGO Project (Ngoo)</h5>
+                            <p class="card-text text-secondary small flex-grow-1" data-translate="ngo_project_description">
+                                Non-profit organisation management platform improved with stronger backend security and performance optimisations.
+                            </p>
+                            <div class="mb-3">
+                                <span class="skill-badge">Backend Security</span>
+                                <span class="skill-badge">PHP</span>
+                                <span class="skill-badge">MySQL</span>
+                            </div>
+                            <button type="button" class="btn btn-outline-brand btn-sm rounded-pill w-100" onclick="openProjectModal('ngo')">View Details</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 7. Library Management System -->
+                <div class="col-md-6 col-lg-4 project-item" data-categories="academic fullstack" data-aos="fade-up" data-aos-delay="50">
+                    <div class="modern-card h-100 d-flex flex-column">
+                        <div class="browser-frame">
+                            <div class="browser-bar">
+                                <span class="browser-dot red"></span>
+                                <span class="browser-dot amber"></span>
+                                <span class="browser-dot green"></span>
+                               
+                            </div>
+                            <div class="card-img-wrapper" onclick="openProjectModal('library')">
+                                <img src="image/liba.png" class="project-img fit-contain" alt="Library Management System" onerror="this.src='https://placehold.co/600x360/4f46e5/ffffff?text=Library+Management+System'">
+                            </div>
+                        </div>
+                        <div class="card-body p-4 d-flex flex-column">
+                            <span class="badge bg-secondary bg-opacity-10 text-secondary align-self-start mb-2 rounded-pill px-3">Academic Project &bull; 2023</span>
+                            <h5 class="card-title fw-bold mb-2" data-translate="library_management_title">Library Management System</h5>
+                            <p class="card-text text-secondary small flex-grow-1" data-translate="library_management_description">
+                                Efficient system to manage library books, user records, and institutional borrowing workflows.
+                            </p>
+                            <div class="mb-3">
+                                <span class="skill-badge">Web App</span>
+                                <span class="skill-badge">SQL</span>
+                                <span class="skill-badge">CRUD</span>
+                            </div>
+                            <button type="button" class="btn btn-outline-brand btn-sm rounded-pill w-100" onclick="openProjectModal('library')">View Details</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 8. reThink SDG App -->
+                <div class="col-md-6 col-lg-4 project-item" data-categories="academic fullstack" data-aos="fade-up" data-aos-delay="100">
+                  <div class="modern-card h-100 d-flex flex-column">
+                      <div class="browser-frame">
+                          <div class="browser-bar">
+                              <span class="browser-dot red"></span>
+                              <span class="browser-dot amber"></span>
+                              <span class="browser-dot green"></span>
+                          </div>
+                          <div class="card-img-wrapper" onclick="openProjectModal('sdg')">
+                              <img src="image/sdg.png" class="project-img fit-contain" alt="reThink SDG App" onerror="this.src='https://placehold.co/600x360/10b981/ffffff?text=reThink+SDG+App'">
+                          </div>
+                      </div>
+                      <div class="card-body p-4 d-flex flex-column">
+                          <span class="badge bg-secondary bg-opacity-10 text-secondary align-self-start mb-2 rounded-pill px-3">Sustainability App &bull; 2023</span>
+                          <h5 class="card-title fw-bold mb-2" data-translate="sdg_project_title">reThink SDG App</h5>
+                          <p class="card-text text-secondary small flex-grow-1" data-translate="sdg_project_description">
+                              Mobile-first app dedicated to promoting and selling reusable products aligned with UN Sustainable Development Goals.
+                          </p>
+                          <div class="mb-3">
+                              <span class="skill-badge">UI/UX</span>
+                              <span class="skill-badge">Mobile App</span>
+                              <span class="skill-badge">UN SDGs</span>
+                          </div>
+                          <button type="button" class="btn btn-outline-brand btn-sm rounded-pill w-100" onclick="openProjectModal('sdg')">View Details</button>
+                      </div>
+                  </div>
+              </div>
+
+              <!-- 9. Dayul Football Academy -->
+              <div class="col-md-6 col-lg-4 project-item" data-categories="fullstack web" data-aos="fade-up" data-aos-delay="200">
+                  <div class="modern-card h-100 d-flex flex-column">
+                      <div class="browser-frame">
+                          <div class="browser-bar">
+                              <span class="browser-dot red"></span>
+                              <span class="browser-dot amber"></span>
+                              <span class="browser-dot green"></span>
+                          </div>
+                          <div class="card-img-wrapper" onclick="openProjectModal('dayul')">
+                              <img src="image/dayol.png" class="project-img fit-contain" alt="Dayul Football Academy" onerror="this.src='https://placehold.co/600x360/0f172a/22c55e?text=Dayul+Football+Academy'">
+                          </div>
+                      </div>
+                      <div class="card-body p-4 d-flex flex-column">
+                          <span class="badge bg-success bg-opacity-10 text-success align-self-start mb-2 rounded-pill px-3">Football Academy &bull; 2024</span>
+                          <h5 class="card-title fw-bold mb-2" data-translate="dayul_project_title">Dayul Football Academy</h5>
+                          <p class="card-text text-secondary small flex-grow-1" data-translate="dayul_project_description">
+                              Multi-role academy &amp; stadium management platform featuring dedicated portals for players (training), spectators (matches &amp; tickets), and management.
+                          </p>
+                          <div class="mb-3">
+                              <span class="skill-badge">React</span>
+                              <span class="skill-badge">PHP</span>
+                              <span class="skill-badge">JavaScript</span>
+                              <span class="skill-badge">HTML/CSS</span>
+                              <span class="skill-badge">Database Design</span>
+                          </div>
+                          <button type="button" class="btn btn-outline-brand btn-sm rounded-pill w-100" onclick="openProjectModal('dayul')">View Details</button>
+                      </div>
+                  </div>
+              </div>
+          </div>
+      </div>
+  </section>
+    <!-- Experience Vertical Timeline Section -->
+    <section id="work-experience" class="py-5 bg-white">
+        <div class="container py-4">
+            <div class="text-center mb-5" data-aos="fade-up">
+                <span class="section-eyebrow">Career Path</span>
+                <h2 class="section-title" data-translate="work_experience_title">Experience Timeline</h2>
+                <p class="section-subtitle">Software engineering internship, student leadership, e-commerce, tutoring, and creative design.</p>
+            </div>
+
+            <div class="timeline">
+                <!-- 1. Software Engineer Intern -->
+                <div class="timeline-item" data-aos="fade-up" data-aos-delay="50">
+                    <span class="timeline-dot"></span>
+                    <div class="modern-card p-4 border-start border-4 border-primary">
+                        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2 mb-3">
+                            <div>
+                                <h5 class="fw-bold mb-1">Software Engineer Intern</h5>
+                                <div class="small text-primary fw-semibold">Conebyte Sdn Bhd &bull; Selangor, Malaysia</div>
+                            </div>
+                            <span class="badge rounded-pill bg-primary px-3 py-2 align-self-start align-self-md-center">Sep 2024 – Jan 2025 &bull; Grade A</span>
+                        </div>
+                        <ul class="small text-secondary mb-0 ps-3">
+                            <li class="mb-1.5"><strong>Nasi Kandar WAP:</strong> Built a multilingual food delivery Progressive Web App connecting customers, drivers, and merchants with an Arabic/Malay/English chatbot and an API-driven article feed refreshing every 5 hours.</li>
+                            <li class="mb-1.5"><strong>Hxred Wallet:</strong> Built real-time budget tracking and payment gateway integration covering registration, funding, transactions, credit utilisation, and spending analytics.</li>
+                            <li class="mb-1.5"><strong>Dayool Football:</strong> Enhanced website functionality and strengthened security measures.</li>
+                            <li><strong>Ngoo:</strong> Improved backend security and performance for a non-profit organisation management platform.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- 2. Assistant Director of Event -->
+                <div class="timeline-item" data-aos="fade-up" data-aos-delay="100">
+                    <span class="timeline-dot" style="border-color: #4f46e5;"></span>
+                    <div class="modern-card p-4">
+                        <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-2 mb-2">
+                            <div>
+                                <h5 class="fw-bold mb-0">Assistant Director of Event</h5>
+                                <div class="small text-muted">Muslim Student Association, Taylor's University</div>
+                            </div>
+                            <span class="badge rounded-pill bg-light text-primary border px-3 py-2 align-self-start">Aug 2023 – Sep 2024</span>
+                        </div>
+                        <p class="small text-secondary mb-0">Planned and coordinated student and community events, managing logistics and leading multidisciplinary event committees.</p>
+                    </div>
+                </div>
+
+                <!-- 3. E-Commerce Page Admin -->
+                <div class="timeline-item" data-aos="fade-up" data-aos-delay="150">
+                    <span class="timeline-dot" style="border-color: #0891b2;"></span>
+                    <div class="modern-card p-4">
+                        <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-2 mb-2">
+                            <h5 class="fw-bold mb-0" data-translate="ecommerce_admin_title">E-Commerce Page Admin (Part-Time)</h5>
+                            <span class="badge rounded-pill bg-light text-primary border px-3 py-2 align-self-start" data-translate="ecommerce_admin_year">2022 – 2023</span>
+                        </div>
+                        <p class="small text-secondary mb-0" data-translate="ecommerce_admin_description">Managed inventory, customer support, and marketing campaigns; increased sales through social media engagement strategies.</p>
+                    </div>
+                </div>
+
+                <!-- 4. Online ICT Tutor -->
+                <div class="timeline-item" data-aos="fade-up" data-aos-delay="200">
+                    <span class="timeline-dot" style="border-color: #10b981;"></span>
+                    <div class="modern-card p-4">
+                        <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-2 mb-2">
+                            <h5 class="fw-bold mb-0" data-translate="ict_tutor_title">Online ICT Tutor (Part-Time)</h5>
+                            <span class="badge rounded-pill bg-light text-primary border px-3 py-2 align-self-start" data-translate="ict_tutor_year">2021</span>
+                        </div>
+                        <p class="small text-secondary mb-0" data-translate="ict_tutor_description">Delivered virtual training sessions on IT fundamentals and productivity tools with clear, interactive guidance.</p>
+                    </div>
+                </div>
+
+                <!-- 5. Graphic Designer -->
+                <div class="timeline-item" data-aos="fade-up" data-aos-delay="250">
+                    <span class="timeline-dot" style="border-color: #f59e0b;"></span>
+                    <div class="modern-card p-4">
+                        <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-2 mb-2">
+                            <h5 class="fw-bold mb-0" data-translate="graphics_designer_title">Graphic Designer (Part-Time)</h5>
+                            <span class="badge rounded-pill bg-light text-primary border px-3 py-2 align-self-start" data-translate="graphics_designer_year">2019 – 2021</span>
+                        </div>
+                        <p class="small text-secondary mb-0" data-translate="graphics_designer_description">Designed branding and marketing visuals that boosted social media engagement.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Certifications & Honours Section -->
+    <section id="certificates" class="py-5 section-soft">
+        <div class="container py-4">
+            <div class="text-center mb-5" data-aos="fade-up">
+                <span class="section-eyebrow">Credentials</span>
+                <h2 class="section-title" data-translate="certificates_title">Certifications &amp; Honours</h2>
+                <p class="section-subtitle">Industry certifications across cloud, cybersecurity, BI, and hospitality front-office systems.</p>
+            </div>
+
+            <div class="row g-4 mb-5">
+                <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="50">
+                    <div class="modern-card p-4 h-100 d-flex align-items-start gap-3">
+                        <span class="icon-tile bg-primary bg-opacity-10 text-primary"><i class="fas fa-shield-halved"></i></span>
+                        <div>
+                            <h6 class="fw-bold mb-1">Mews: Front Office Agent &amp; Digital Security Skills</h6>
+                            <small class="text-muted">Oct 2026</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="modern-card p-4 h-100 d-flex align-items-start gap-3">
+                        <span class="icon-tile bg-warning bg-opacity-10 text-warning"><i class="fab fa-aws"></i></span>
+                        <div>
+                            <h6 class="fw-bold mb-1">AWS Cloud Practitioner</h6>
+                            <small class="text-muted">Amazon Web Services &bull; 2023</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="150">
+                    <div class="modern-card p-4 h-100 d-flex align-items-start gap-3">
+                        <span class="icon-tile bg-info bg-opacity-10 text-info"><i class="fas fa-lock"></i></span>
+                        <div>
+                            <h6 class="fw-bold mb-1">Web Security Fundamentals</h6>
+                            <small class="text-muted">Coursera &bull; 2023</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="modern-card p-4 h-100 d-flex align-items-start gap-3">
+                        <span class="icon-tile bg-danger bg-opacity-10 text-danger"><i class="fab fa-google"></i></span>
+                        <div>
+                            <h6 class="fw-bold mb-1">Google Cybersecurity Professional Certificate</h6>
+                            <small class="text-primary fw-semibold">In Progress</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="250">
+                    <div class="modern-card p-4 h-100 d-flex align-items-start gap-3">
+                        <span class="icon-tile bg-warning bg-opacity-10 text-warning"><i class="fas fa-cloud"></i></span>
+                        <div>
+                            <h6 class="fw-bold mb-1">AWS Skill Builder (May 2024)</h6>
+                            <small class="text-muted">EC2, ECS, Blockchain Solutions, Responsible AI</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="300">
+                    <div class="modern-card p-4 h-100 d-flex align-items-start gap-3">
+                        <span class="icon-tile bg-success bg-opacity-10 text-success"><i class="fas fa-chart-bar"></i></span>
+                        <div>
+                            <h6 class="fw-bold mb-1">IBM Cognitive Class (May 2024)</h6>
+                            <small class="text-muted">Python Data Analysis, MySQL CLI, Node.js</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12" data-aos="fade-up" data-aos-delay="350">
+                    <div class="modern-card p-3 px-4 d-flex flex-wrap align-items-center justify-content-center gap-3 text-center">
+                        <span class="small fw-semibold text-dark"><i class="fas fa-chart-pie text-primary me-2"></i>Data Visualization with Power BI (Great Learning Academy)</span>
+                        <span class="text-muted d-none d-sm-inline">&bull;</span>
+                        <span class="small fw-semibold text-dark"><i class="fab fa-python text-info me-2"></i>Introduction to Python (Sailor Academy)</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Honours Banner -->
+            <div class="honours-banner p-4 p-md-5" data-aos="zoom-in">
+                <div class="row align-items-center g-4 text-center text-md-start">
+                    <div class="col-md-6 d-flex flex-column flex-md-row align-items-center gap-3">
+                        <span class="icon-tile bg-warning text-dark" style="width: 56px; height: 56px; font-size: 1.5rem;">
+                            <i class="fas fa-trophy"></i>
+                        </span>
+                        <div>
+                            <div class="fw-bold fs-5 text-white">Gold Award &mdash; Best Prototype Potential</div>
+                            <div class="small text-light opacity-75">InnoFest 2024 &bull; Cyber Patrol Capstone Project</div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 d-flex flex-column flex-md-row align-items-center gap-3">
+                        <span class="icon-tile bg-info text-white" style="width: 56px; height: 56px; font-size: 1.5rem;">
+                            <i class="fas fa-award"></i>
+                        </span>
+                        <div>
+                            <div class="fw-bold fs-5 text-white">Dean's List Honours (3&times;)</div>
+                            <div class="small text-light opacity-75">Taylor's University &bull; BSc IT (Business Intelligence &amp; Analytics)</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section with Embedded Bristol, UK Map -->
+    <section id="contact" class="py-5 bg-white">
+      <div class="container py-4">
+          <div class="text-center mb-5" data-aos="fade-up">
+              <span class="section-eyebrow">Get In Touch</span>
+              <h2 class="section-title" data-translate="contact_title">Contact Me</h2>
+              <p class="section-subtitle">Feel free to reach out for collaborations, engineering discussions, or project inquiries.</p>
+          </div>
+
+          <div class="row g-4 align-items-stretch">
+              <!-- Contact Info & Bristol Map -->
+              <div class="col-lg-5 d-flex flex-column gap-4" data-aos="fade-right">
+                  <div class="modern-card p-4">
+                      <h4 class="fw-bold mb-4">Contact Details</h4>
+
+                      <div class="d-flex align-items-center gap-3 mb-3">
+                          <span class="icon-tile bg-primary bg-opacity-10 text-primary"><i class="fas fa-envelope"></i></span>
+                          <div class="text-break">
+                              <div class="small text-muted">Email</div>
+                              <a href="mailto:rehanraj2812@gmail.com" class="fw-semibold text-dark text-decoration-none">rehanraj2812@gmail.com</a>
+                          </div>
+                      </div>
+
+                      <div class="d-flex align-items-center gap-3 mb-3">
+                          <span class="icon-tile bg-success bg-opacity-10 text-success"><i class="fas fa-phone"></i></span>
+                          <div>
+                              <div class="small text-muted">Phone</div>
+                              <a href="tel:+447352843003" class="fw-semibold text-dark text-decoration-none">+44 7352 843003</a>
+                          </div>
+                      </div>
+
+                      <div class="d-flex align-items-center gap-3">
+                          <span class="icon-tile bg-info bg-opacity-10 text-info"><i class="fas fa-location-dot"></i></span>
+                          <div>
+                              <div class="small text-muted">Location</div>
+                              <div class="fw-semibold text-dark">Bristol, United Kingdom</div>
+                          </div>
+                      </div>
+                  </div>
+
+                  <!-- Embedded Bristol, UK Map -->
+                  <div class="modern-card overflow-hidden flex-grow-1" style="min-height: 220px;">
+                      <iframe
+                          title="Bristol, United Kingdom Map"
+                          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d79523.79311969754!2d-2.6716888!3d51.468489!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x4871836681b3d861%3A0x8ee4b22e4b9ad71f!2sBristol%2C%20UK!5e0!3m2!1sen!2suk!4v1700000000000!5m2!1sen!2suk"
+                          width="100%"
+                          height="100%"
+                          style="border: 0; min-height: 220px; display: block;"
+                          allowfullscreen=""
+                          loading="lazy"
+                          referrerpolicy="no-referrer-when-downgrade">
+                      </iframe>
+                  </div>
+              </div>
+
+              <!-- Working Validated Contact Form -->
+              <div class="col-lg-7 d-flex" data-aos="fade-left">
+                  <form id="contactForm" class="modern-card p-4 p-md-5 w-100 d-flex flex-column" novalidate>
+                      <h4 class="fw-bold mb-4">Send a Message</h4>
+                      <div class="row g-3 mb-3">
+                          <div class="col-md-6">
+                              <label for="name" class="form-label fw-semibold small" data-translate="contact_name_label">Your Name</label>
+                              <input type="text" class="form-control form-control-lg rounded-3 fs-6" id="name" placeholder="Enter your name" data-translate-placeholder="contact_name_placeholder" required>
+                          </div>
+                          <div class="col-md-6">
+                              <label for="email" class="form-label fw-semibold small" data-translate="contact_email_label">Email Address</label>
+                              <input type="email" class="form-control form-control-lg rounded-3 fs-6" id="email" placeholder="you@example.com" data-translate-placeholder="contact_email_placeholder" required>
+                          </div>
+                      </div>
+                      <div class="mb-3">
+                          <label for="subject" class="form-label fw-semibold small" data-translate="contact_subject_label">Subject</label>
+                          <input type="text" class="form-control form-control-lg rounded-3 fs-6" id="subject" placeholder="What would you like to discuss?" data-translate-placeholder="contact_subject_placeholder" required>
+                      </div>
+                      <div class="mb-3">
+                          <label for="message" class="form-label fw-semibold small" data-translate="contact_message_label">Message</label>
+                          <textarea class="form-control form-control-lg rounded-3 fs-6" id="message" rows="5" placeholder="Write your message here..." data-translate-placeholder="contact_message_placeholder" required></textarea>
+                      </div>
+
+                      <div id="contactFeedback" class="alert alert-success d-none rounded-3 py-2 px-3 small" role="alert">
+                          <i class="fas fa-check-circle me-1"></i> Thank you! Your message has been sent successfully. I will get back to you soon.
+                      </div>
+                      <div id="contactError" class="alert alert-danger d-none rounded-3 py-2 px-3 small" role="alert">
+                          Please complete all fields with a valid email address.
+                      </div>
+
+                      <button type="submit" class="btn btn-brand btn-lg w-100 mt-auto rounded-pill py-3" data-translate="contact_submit_button">
+                          <i class="fas fa-paper-plane me-2"></i>Send Message
+                      </button>
+                  </form>
+              </div>
+          </div>
+      </div>
+  </section>
+
+    <!-- Project Detail Modal (Includes Project Screenshot Preview) -->
+    <div class="modal fade" id="projectModal" tabindex="-1" aria-labelledby="projectModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content border-0 rounded-4 shadow-lg overflow-hidden">
+                <div class="modal-header border-bottom bg-light px-4 py-3">
+                    <div>
+                        <span id="modalBadge" class="badge bg-primary bg-opacity-10 text-primary rounded-pill px-3 mb-1"></span>
+                        <h5 class="modal-title fw-bold mb-0" id="projectModalLabel">Project Title</h5>
+                    </div>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <div class="modal-preview-wrap mb-4">
+                        <img id="modalImage" src="" alt="Project Preview">
+                    </div>
+                    <p id="modalDescription" class="text-secondary mb-3"></p>
+                    <h6 class="fw-bold text-dark small text-uppercase mb-2">Key Highlights</h6>
+                    <ul id="modalHighlights" class="small text-secondary mb-4 ps-3"></ul>
+                    <div id="modalTech" class="d-flex flex-wrap gap-1"></div>
+                </div>
+                <div class="modal-footer border-top bg-light px-4 py-3">
+                    <a id="modalLiveLink" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-brand btn-sm rounded-pill px-4 d-none">
+                        <i class="fas fa-arrow-up-right-from-square me-1"></i>Live Demo
+                    </a>
+                    <button type="button" class="btn btn-outline-brand btn-sm rounded-pill px-4" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sleek Footer -->
+    <footer class="footer-modern py-5">
+        <div class="container">
+            <div class="row g-4 align-items-start">
+                <div class="col-md-5">
+                    <div class="d-flex align-items-center gap-2 mb-3">
+                        <img src="image/ra.png" alt="Raju Ahmed" style="width: 36px; height: 36px; border-radius: 50%; object-fit: cover;" onerror="this.src='https://placehold.co/80x80/2563eb/ffffff?text=RA'">
+                        <h5 class="fw-bold mb-0">Raju Ahmed</h5>
+                    </div>
+                    <p class="small text-secondary mb-3" style="max-width: 340px;">
+                        MSc Information Technology (Merit) &bull; Software Engineer, Full-Stack Web Developer &amp; Data &amp; BI. Bristol, United Kingdom.
+                    </p>
+                    <div class="d-flex gap-3 fs-5">
+                        <a href="mailto:rehanraj2812@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
+                        <a href="https://linkedin.com/in/raju-ahmed-5143ba241" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                        <a href="https://github.com/raj7-debug" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                        <a href="https://rajuahmed-portfolio.netlify.app" target="_blank" rel="noopener noreferrer" aria-label="Portfolio"><i class="fas fa-globe"></i></a>
+                    </div>
+                </div>
+
+                <div class="col-md-3 col-6">
+                    <h5 class="fw-bold fs-6 mb-3" data-translate="footer_quick_links_title">Quick Links</h5>
+                    <ul class="list-unstyled small d-flex flex-column gap-2 mb-0">
+                        <li><a href="#about" data-translate="footer_link_about">About Me</a></li>
+                        <li><a href="#skills" data-translate="footer_link_skills">Skills</a></li>
+                        <li><a href="#projects" data-translate="footer_link_projects">Projects</a></li>
+                        <li><a href="#work-experience" data-translate="footer_link_work_experince">Experience</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-md-4 col-6">
+                    <h5 class="fw-bold fs-6 mb-3">More</h5>
+                    <ul class="list-unstyled small d-flex flex-column gap-2 mb-0">
+                        <li><a href="#certificates" data-translate="footer_link_certificates">Certificates &amp; Honours</a></li>
+                        <li><a href="document/raju_resume.pdf" target="_blank" data-translate="nav_resume">Download Resume</a></li>
+                        <li><a href="#contact" data-translate="footer_link_contact">Contact</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <hr class="my-4 border-secondary opacity-25">
+            <div class="text-center small text-secondary">
+                &copy; 2026 Raju Ahmed. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+    <script>
+        AOS.init({ once: true, duration: 700 });
+
+        // Interactive Project Category Filter Tabs
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const projectItems = document.querySelectorAll('.project-item');
+
+        filterButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                filterButtons.forEach(btn => btn.classList.remove('active'));
+                button.classList.add('active');
+
+                const filter = button.getAttribute('data-filter');
+                projectItems.forEach(item => {
+                    const categories = item.getAttribute('data-categories').split(' ');
+                    if (filter === 'all' || categories.includes(filter)) {
+                        item.classList.remove('d-none');
+                    } else {
+                        item.classList.add('d-none');
+                    }
+                });
+            });
+        });
+
+        // Rich Project Detail Modal Data (Includes Image Path & Live Demo Links)
+        const projectDetails = {
+            phishguard: {
+                badge: 'MSc Dissertation • HTML, CSS, JavaScript',
+                title: 'PhishGuard',
+                image: 'image/phishguard.png',
+                fallback: 'https://placehold.co/800x420/0d1117/38bdf8?text=PhishGuard+%7C+Identify+the+Threat.+Protect+the+System.',
+                liveUrl: 'https://raj7-debug.github.io/phishguard/',
+                description: 'Browser-based adaptive phishing training platform that teaches users to identify social engineering through interactive simulations instead of passive reading.',
+                highlights: [
+                    'Implemented behavioural telemetry (hover duration and navigation patterns) to evaluate decisions beyond right/wrong answers.',
+                    'Built separate tailored training tracks for University Students and Elderly Citizens with adaptive difficulty.',
+                    'Successfully defended at viva and deployed publicly on GitHub Pages.'
+                ],
+                tech: ['HTML5', 'CSS3', 'JavaScript', 'Behavioural Telemetry', 'GitHub Pages']
+            },
+            mediward: {
+                badge: 'MSc IT Project Management • React, Jira',
+                title: 'MediWard Hospital',
+                image: 'image/mediward.png',
+                fallback: 'https://placehold.co/800x420/eff6ff/0284c7?text=MediWard+%7C+Smarter+Care.+Intelligence+Driven.',
+                liveUrl: 'https://mediwardapp.vercel.app',
+                description: 'Hospital ward management system designed for mid-sized hospitals to replace slow paper-based workflows.',
+                highlights: [
+                    'Acted as Project Manager and Front-End Developer, coordinating team delivery via Jira.',
+                    'Built the React landing page, AI clinical insights interface, and patient sign-up module.',
+                    'Designed patient onboarding around AES-256 encryption principles.'
+                ],
+                tech: ['React', 'Jira', 'AES-256', 'Agile Management', 'Front-End UI']
+            },
+            cyberpatrol: {
+                badge: 'BSc Capstone (Grade A) • InnoFest 2024 Gold Award',
+                title: 'Cyber Patrol',
+                image: 'image/Screenshot 2024-12-10 at 8.27.13 PM.png',
+                fallback: 'https://placehold.co/800x420/d97706/ffffff?text=Cyber+Patrol+%7C+Gold+Award',
+                liveUrl: '',
+                description: 'Gamified cybersecurity education mobile application that makes online safety engaging for young users.',
+                highlights: [
+                    'Lead Developer across mobile front-end and backend API integration.',
+                    'Delivered interactive training modules, educational videos, user profiles, feedback, and a leaderboard.',
+                    'Achieved Grade A and won Gold (Best Prototype Potential) at InnoFest 2024.'
+                ],
+                tech: ['Flutter', 'Laravel', 'MySQL', 'Gamification', 'REST APIs']
+            },
+            nasikandar: {
+                badge: 'Conebyte Internship • Multilingual PWA',
+                title: 'Nasi Kandar WAP',
+                image: 'image/Screenshot 2025-05-03 at 11.20.56 PM.png',
+                fallback: 'https://placehold.co/800x420/0f766e/ffffff?text=Nasi+Kandar+WAP',
+                liveUrl: '',
+                description: 'Lightweight, installable food delivery Progressive Web App connecting customers, drivers, and merchants for Arab restaurants in Malaysia.',
+                highlights: [
+                    'Delivered customer, driver, and merchant dashboards.',
+                    'Integrated an Arabic/Malay/English chatbot with seamless language switching.',
+                    'Built an API-driven article feed refreshing every 5 hours.'
+                ],
+                tech: ['PWA', 'JavaScript', 'REST API', 'Multilingual UI']
+            },
+            hxred: {
+                badge: 'Conebyte Internship • E-Wallet System',
+                title: 'Hxred Wallet System',
+                image: 'image/Screenshot 2025-05-03 at 11.21.22 PM.png',
+                fallback: 'https://placehold.co/800x420/059669/ffffff?text=Hxred+Wallet+System',
+                liveUrl: '',
+                description: 'Educational e-wallet platform covering registration, funding, transactions, and expense tracking.',
+                highlights: [
+                    'Built real-time budget tracking and integrated a payment gateway.',
+                    'Added credit utilisation, instalment management, spending analytics, and payment reminders.'
+                ],
+                tech: ['PHP', 'Laravel', 'MySQL', 'Payment Gateway', 'Analytics']
+            },
+            ngo: {
+                badge: 'Conebyte Internship • Backend Security & Performance',
+                title: 'NGO Project (Ngoo)',
+                image: 'image/Screenshot 2024-12-10 at 8.30.33 PM.png',
+                fallback: 'https://placehold.co/800x420/2563eb/ffffff?text=NGO+Project+(Ngoo)',
+                liveUrl: '',
+                description: 'Platform designed to streamline non-profit organisation management and operations.',
+                highlights: [
+                    'Strengthened backend security and resolved key vulnerabilities.',
+                    'Optimised database queries and page performance for smoother operations.'
+                ],
+                tech: ['PHP', 'MySQL', 'Backend Security', 'Performance']
+            },
+            library: {
+                badge: 'Academic Project • 2023',
+                title: 'Library Management System',
+                image: 'image/Screenshot 2024-12-10 at 8.33.19 PM.png',
+                fallback: 'https://placehold.co/800x420/4f46e5/ffffff?text=Library+Management+System',
+                liveUrl: '',
+                description: 'Institutional web application to manage library books, user records, and borrowing processes efficiently.',
+                highlights: [
+                    'Implemented full CRUD workflows for books, members, and loan tracking.',
+                    'Designed clean relational database tables for reliable reporting.'
+                ],
+                tech: ['Web Development', 'SQL', 'Database Design']
+            },
+            sdg: {
+                badge: 'Sustainability App • 2023',
+                title: 'reThink SDG App',
+                image: 'image/Screenshot 2024-12-10 at 8.39.11 PM.png',
+                fallback: 'https://placehold.co/800x420/10b981/ffffff?text=reThink+SDG+App',
+                liveUrl: '',
+                description: 'Mobile-first application dedicated to promoting and selling reusable products aligned with UN Sustainable Development Goals.',
+                highlights: [
+                    'Created intuitive screens for product browsing, chat, cart, and order tracking.',
+                    'Aligned user experience and product messaging with UN SDG sustainability objectives.'
+                ],
+                tech: ['UI/UX', 'Mobile App', 'UN SDGs']
+            },
+            dayul: {
+            title: "Dayul Football Academy",
+            subtitle: "Frontend & Database Design • 2024",
+            image: "image/dayul.png",
+            fallback: "https://placehold.co/800x450/0f172a/22c55e?text=Dayul+Football+Academy",
+            description: "A comprehensive football academy and stadium management web platform designed around three distinct user roles—Players, Spectators, and Management. I contributed to both the frontend interface and the relational database design to support training schedules, upcoming match fixtures, ticket booking, and academy administration.",
+            tech: ["HTML5", "CSS3", "JavaScript", "React", "PHP", "Database Design"],
+            highlights: [
+                "Players Portal: Access to personal training schedules, drills, and match call-ups.",
+                "Spectators Portal: View upcoming match fixtures, stadium info, and book match tickets.",
+                "Management Portal: Centralized dashboard for overseeing players, training sessions, matches, and ticketing.",
+                "Contributed to responsive frontend UI components and normalized database schema design."
+            ]
+        }
+                };
+
+        let bsModalInstance = null;
+        function openProjectModal(key) {
+            const data = projectDetails[key];
+            if (!data) return;
+
+            document.getElementById('modalBadge').textContent = data.badge;
+            document.getElementById('projectModalLabel').textContent = data.title;
+            const modalImg = document.getElementById('modalImage');
+            modalImg.src = data.image;
+            modalImg.alt = data.title;
+            modalImg.onerror = function () {
+                this.onerror = null;
+                this.src = data.fallback;
+            };
+
+            const liveBtn = document.getElementById('modalLiveLink');
+            if (data.liveUrl) {
+                liveBtn.href = data.liveUrl;
+                liveBtn.classList.remove('d-none');
+            } else {
+                liveBtn.classList.add('d-none');
+            }
+
+            document.getElementById('modalDescription').textContent = data.description;
+            document.getElementById('modalHighlights').innerHTML = data.highlights
+                .map(point => `<li class="mb-1">${point}</li>`)
+                .join('');
+            document.getElementById('modalTech').innerHTML = data.tech
+                .map(tag => `<span class="skill-badge">${tag}</span>`)
+                .join('');
+
+            if (!bsModalInstance) {
+                bsModalInstance = new bootstrap.Modal(document.getElementById('projectModal'));
+            }
+            bsModalInstance.show();
+        }
+
+        // Validated Contact Form with Inline Success Alert
+        document.getElementById('contactForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const subject = document.getElementById('subject').value.trim();
+            const message = document.getElementById('message').value.trim();
+            const feedback = document.getElementById('contactFeedback');
+            const error = document.getElementById('contactError');
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+            feedback.classList.add('d-none');
+            error.classList.add('d-none');
+
+            if (!name || !email || !subject || !message || !emailRegex.test(email)) {
+                error.classList.remove('d-none');
+                return;
+            }
+
+            feedback.classList.remove('d-none');
+            this.reset();
+        });
+
+        // Built-in Multi-Language Translation System (EN, BN, MAL, SP)
+        const translations = {
+            en: {
+                brand: "Raju Ahmed",
+                nav_intro: "Intro",
+                nav_about: "About",
+                nav_resume: "Resume",
+                nav_skills: "Skills",
+                nav_projects: "Projects",
+                nav_experience: "Experience",
+                nav_certificates: "Certificates",
+                nav_contact: "Contact",
+                nav_language: "English",
+                lang_english: "English",
+                lang_bangla: "বাংলা",
+                lang_malay: "Bahasa Melayu",
+                lang_spanish: "Español",
+                banner_title: "Hi, I'm <span class=\"text-gradient\">Raju Ahmed</span>",
+                banner_description: "MSc Information Technology (Merit) graduate from UWE Bristol and 2:1 BSc graduate from Taylor's University. I build scalable full-stack web applications, RESTful APIs, secure backend systems, and interactive BI dashboards.",
+                banner_projects_button: "<i class=\"fas fa-rocket me-2\"></i>View Projects",
+                banner_button: "<i class=\"fas fa-paper-plane me-2\"></i>Let's Connect",
+                about_title: "About Me",
+                about_paragraph_1: "I am an <strong>MSc Information Technology (Merit)</strong> graduate from the University of the West of England, Bristol, with a <strong>2:1 BSc in IT (Business Intelligence and Analytics)</strong> from Taylor's University (<strong>Dean's List 3&times;</strong>).",
+                about_paragraph_2: "With a 16-week Software Engineer Internship completed at <strong>Grade A (Distinction)</strong>, I have built and shipped full-stack web applications, RESTful APIs, secure backend features, and payment integrations using React, Next.js, PHP/Laravel, JavaScript, and SQL. I also bring experience in Power BI, Tableau, AWS, and cybersecurity.",
+                section_resume_title: "Download My Resume",
+                download_resume: "Download Resume (PDF)",
+                skills_title: "Technical Skills",
+                frontend_title: "Languages & Web",
+                backend_title: "Databases & Data / BI",
+                cloud_security_title: "Cloud & Security",
+                tools_title: "Tools & Practices",
+                it_support_title: "IT Support & Business",
+                projects_title: "Featured Projects",
+                cyber_patrol_title: "Cyber Patrol",
+                cyber_patrol_description: "BSc Capstone (Grade A). Gamified cybersecurity education mobile app for teenagers using Flutter, Laravel, and MySQL.",
+                nasi_kandar_title: "Nasi Kandar WAP",
+                nasi_kandar_description: "Multilingual food delivery PWA with Arabic/Malay/English chatbot and API-driven article feed refreshing every 5 hours.",
+                hxred_wallet_title: "Hxred Wallet System",
+                hxred_wallet_description: "Educational e-wallet with real-time budget tracking, payment gateway integration, and spending analytics.",
+                ngo_project_title: "NGO Project (Ngoo)",
+                ngo_project_description: "Non-profit organisation management platform improved with stronger backend security and performance optimisations.",
+                library_management_title: "Library Management System",
+                library_management_description: "Efficient system to manage library books, user records, and institutional borrowing workflows.",
+                sdg_project_title: "reThink SDG App",
+                sdg_project_description: "Mobile-first app dedicated to promoting and selling reusable products aligned with UN Sustainable Development Goals.",
+                dayul_project_title: "Dayul Football Academy",
+                dayul_project_description: "Multi-role academy & stadium management platform featuring dedicated portals for players (training), spectators (matches & tickets), and management.",
+                work_experience_title: "Experience Timeline",
+                ecommerce_admin_title: "E-Commerce Page Admin (Part-Time)",
+                ecommerce_admin_year: "2022 – 2023",
+                ecommerce_admin_description: "Managed inventory, customer support, and marketing campaigns; increased sales through social media engagement strategies.",
+                ict_tutor_title: "Online ICT Tutor (Part-Time)",
+                ict_tutor_year: "2021",
+                ict_tutor_description: "Delivered virtual training sessions on IT fundamentals and productivity tools with clear, interactive guidance.",
+                graphics_designer_title: "Graphic Designer (Part-Time)",
+                graphics_designer_year: "2019 – 2021",
+                graphics_designer_description: "Designed branding and marketing visuals that boosted social media engagement.",
+                certificates_title: "Certifications & Honours",
+                contact_title: "Contact Me",
+                contact_name_label: "Your Name",
+                contact_name_placeholder: "Enter your name",
+                contact_email_label: "Email Address",
+                contact_email_placeholder: "you@example.com",
+                contact_subject_label: "Subject",
+                contact_subject_placeholder: "What would you like to discuss?",
+                contact_message_label: "Message",
+                contact_message_placeholder: "Write your message here...",
+                contact_submit_button: "<i class=\"fas fa-paper-plane me-2\"></i>Send Message",
+                footer_quick_links_title: "Quick Links",
+                footer_link_about: "About Me",
+                footer_link_skills: "Skills",
+                footer_link_projects: "Projects",
+                footer_link_work_experince: "Experience",
+                footer_link_certificates: "Certificates & Honours",
+                footer_link_contact: "Contact"
+            },
+            bn: {
+                brand: "রাজু আহমেদ",
+                nav_intro: "পরিচিতি",
+                nav_about: "সম্পর্কে",
+                nav_resume: "জীবনবৃত্তান্ত",
+                nav_skills: "দক্ষতা",
+                nav_projects: "প্রকল্প",
+                nav_experience: "অভিজ্ঞতা",
+                nav_certificates: "সার্টিফিকেট",
+                nav_contact: "যোগাযোগ",
+                nav_language: "বাংলা",
+                lang_english: "English",
+                lang_bangla: "বাংলা",
+                lang_malay: "Bahasa Melayu",
+                lang_spanish: "Español",
+                banner_title: "হ্যালো, আমি <span class=\"text-gradient\">রাজু আহমেদ</span>",
+                banner_description: "ইউডব্লিউই ব্রিস্টল থেকে এমএসসি ইনফরমেশন টেকনোলজি (মেরিট) এবং টেইলরস ইউনিভার্সিটি থেকে ২:১ বিএসসি গ্র্যাজুয়েট। আমি স্কেলেবল ফুল-স্ট্যাক ওয়েব অ্যাপ্লিকেশন, RESTful API, নিরাপদ ব্যাকএন্ড সিস্টেম এবং ইন্টারঅ্যাক্টিভ BI ড্যাশবোর্ড তৈরি করি।",
+                banner_projects_button: "<i class=\"fas fa-rocket me-2\"></i>প্রকল্প দেখুন",
+                banner_button: "<i class=\"fas fa-paper-plane me-2\"></i>যোগাযোগ করুন",
+                about_title: "আমার সম্পর্কে",
+                about_paragraph_1: "আমি ইউনিভার্সিটি অব দ্য ওয়েস্ট অব ইংল্যান্ড, ব্রিস্টল থেকে <strong>এমএসসি ইনফরমেশন টেকনোলজি (মেরিট)</strong> এবং টেইলরস ইউনিভার্সিটি থেকে <strong>বিএসসি ইন আইটি (বিজনেস ইন্টেলিজেন্স অ্যান্ড অ্যানালিটিক্স)</strong> সম্পন্ন করেছি (<strong>ডিন'স লিস্ট ৩&times;</strong>)।",
+                about_paragraph_2: "<strong>গ্রেড এ (ডিস্টিংকশন)</strong> সহ ১৬ সপ্তাহের সফটওয়্যার ইঞ্জিনিয়ার ইন্টার্নশিপের অভিজ্ঞতায় আমি React, Next.js, PHP/Laravel, JavaScript এবং SQL ব্যবহার করে ফুল-স্ট্যাক ওয়েব অ্যাপ, RESTful API এবং পেমেন্ট ইন্টিগ্রেশন তৈরি করেছি। পাশাপাশি Power BI, Tableau, AWS এবং সাইবারসিকিউরিটিতেও দক্ষ।",
+                section_resume_title: "আমার জীবনবৃত্তান্ত ডাউনলোড করুন",
+                download_resume: "রিজিউম ডাউনলোড (PDF)",
+                skills_title: "প্রযুক্তিগত দক্ষতা",
+                frontend_title: "ভাষা ও ওয়েব",
+                backend_title: "ডাটাবেস ও ডাটা / BI",
+                cloud_security_title: "ক্লাউড ও সিকিউরিটি",
+                tools_title: "টুলস ও প্র্যাকটিস",
+                it_support_title: "আইটি সাপোর্ট ও বিজনেস",
+                projects_title: "উল্লেখযোগ্য প্রকল্প",
+                cyber_patrol_title: "সাইবার প্যাট্রোল",
+                cyber_patrol_description: "বিএসসি ক্যাপস্টোন (গ্রেড এ)। কিশোর-কিশোরীদের জন্য Flutter, Laravel ও MySQL দিয়ে তৈরি গ্যামিফাইড সাইবারসিকিউরিটি অ্যাপ।",
+                nasi_kandar_title: "নাসি কান্দার WAP",
+                nasi_kandar_description: "আরবি/মালয়/ইংরেজি চ্যাটবট এবং প্রতি ৫ ঘণ্টায় আপডেট হওয়া API ফিডসহ বহুভাষিক ফুড ডেলিভারি PWA।",
+                hxred_wallet_title: "Hxred ওয়ালেট সিস্টেম",
+                hxred_wallet_description: "রিয়েল-টাইম বাজেট ট্র্যাকিং, পেমেন্ট গেটওয়ে ইন্টিগ্রেশন ও ব্যয় বিশ্লেষণসহ শিক্ষামূলক ই-ওয়ালেট।",
+                ngo_project_title: "এনজিও প্রকল্প (Ngoo)",
+                ngo_project_description: "উন্নত ব্যাকএন্ড নিরাপত্তা ও পারফরম্যান্স অপ্টিমাইজেশনসহ অলাভজনক সংস্থা ব্যবস্থাপনা প্ল্যাটফর্ম।",
+                library_management_title: "লাইব্রেরি ম্যানেজমেন্ট সিস্টেম",
+                library_management_description: "বই, ব্যবহারকারীর তথ্য এবং ধার নেওয়ার প্রক্রিয়া দক্ষতার সাথে পরিচালনার ওয়েব সিস্টেম।",
+                sdg_project_title: "reThink SDG অ্যাপ",
+                sdg_project_description: "জাতিসংঘের টেকসই উন্নয়ন লক্ষ্যমাত্রার সাথে সামঞ্জস্যপূর্ণ পুনর্ব্যবহারযোগ্য পণ্যের প্রচার ও বিক্রয়ের অ্যাপ।",
+                dayul_project_title: "দায়ুল ফুটবল একাডেমি",
+                dayul_project_description: "মাল্টি-রোল একাডেমি ও স্টেডিয়াম ম্যানেজমেন্ট প্ল্যাটফর্ম, যেখানে খেলোয়াড় (প্রশিক্ষণ), দর্শক (ম্যাচ ও টিকিট) এবং ম্যানেজমেন্টের জন্য আলাদা পোর্টাল রয়েছে।",
+                work_experience_title: "অভিজ্ঞতার সময়রেখা",
+                ecommerce_admin_title: "ই-কমার্স পেজ অ্যাডমিন (পার্ট-টাইম)",
+                ecommerce_admin_year: "২০২২ – ২০২৩",
+                ecommerce_admin_description: "ইনভেন্টরি, কাস্টমার সাপোর্ট ও মার্কেটিং ক্যাম্পেইন পরিচালনা করেছি এবং সোশ্যাল মিডিয়া কৌশলের মাধ্যমে বিক্রয় বাড়িয়েছি।",
+                ict_tutor_title: "অনলাইন আইসিটি টিউটর (পার্ট-টাইম)",
+                ict_tutor_year: "২০২১",
+                ict_tutor_description: "আইটি ফান্ডামেন্টালস ও প্রোডাক্টিভিটি টুলসের ওপর স্পষ্ট ও ইন্টারঅ্যাক্টিভ অনলাইন প্রশিক্ষণ প্রদান করেছি।",
+                graphics_designer_title: "গ্রাফিক ডিজাইনার (পার্ট-টাইম)",
+                graphics_designer_year: "২০১৯ – ২০২১",
+                graphics_designer_description: "ব্র্যান্ডিং ও মার্কেটিং ভিজ্যুয়াল ডিজাইন করেছি যা সোশ্যাল মিডিয়ায় এনগেজমেন্ট বাড়িয়েছে।",
+                certificates_title: "সার্টিফিকেট ও সম্মাননা",
+                contact_title: "যোগাযোগ করুন",
+                contact_name_label: "আপনার নাম",
+                contact_name_placeholder: "আপনার নাম লিখুন",
+                contact_email_label: "ইমেইল ঠিকানা",
+                contact_email_placeholder: "you@example.com",
+                contact_subject_label: "বিষয়",
+                contact_subject_placeholder: "আপনি কী নিয়ে আলোচনা করতে চান?",
+                contact_message_label: "বার্তা",
+                contact_message_placeholder: "আপনার বার্তা এখানে লিখুন...",
+                contact_submit_button: "<i class=\"fas fa-paper-plane me-2\"></i>বার্তা পাঠান",
+                footer_quick_links_title: "দ্রুত লিংক",
+                footer_link_about: "আমার সম্পর্কে",
+                footer_link_skills: "দক্ষতা",
+                footer_link_projects: "প্রকল্প",
+                footer_link_work_experince: "অভিজ্ঞতা",
+                footer_link_certificates: "সার্টিফিকেট ও সম্মাননা",
+                footer_link_contact: "যোগাযোগ"
+            },
+            mal: {
+                brand: "Raju Ahmed",
+                nav_intro: "Pengenalan",
+                nav_about: "Tentang",
+                nav_resume: "Resume",
+                nav_skills: "Kemahiran",
+                nav_projects: "Projek",
+                nav_experience: "Pengalaman",
+                nav_certificates: "Sijil",
+                nav_contact: "Hubungi",
+                nav_language: "Bahasa Melayu",
+                lang_english: "English",
+                lang_bangla: "বাংলা",
+                lang_malay: "Bahasa Melayu",
+                lang_spanish: "Español",
+                banner_title: "Hai, Saya <span class=\"text-gradient\">Raju Ahmed</span>",
+                banner_description: "Graduan MSc Teknologi Maklumat (Merit) dari UWE Bristol dan graduan BSc 2:1 dari Taylor's University. Saya membina aplikasi web full-stack, RESTful API, sistem backend selamat, dan papan pemuka BI interaktif.",
+                banner_projects_button: "<i class=\"fas fa-rocket me-2\"></i>Lihat Projek",
+                banner_button: "<i class=\"fas fa-paper-plane me-2\"></i>Mari Berhubung",
+                about_title: "Tentang Saya",
+                about_paragraph_1: "Saya adalah graduan <strong>MSc Teknologi Maklumat (Merit)</strong> dari University of the West of England, Bristol, serta pemegang <strong>BSc IT (Business Intelligence & Analytics) 2:1</strong> dari Taylor's University (<strong>Senarai Dekan 3&times;</strong>).",
+                about_paragraph_2: "Dengan latihan industri Kejuruteraan Perisian selama 16 minggu (<strong>Gred A</strong>), saya telah membina aplikasi web full-stack, RESTful API, dan integrasi pembayaran menggunakan React, Next.js, PHP/Laravel, JavaScript, dan SQL. Saya juga berpengalaman dalam Power BI, Tableau, AWS, dan keselamatan siber.",
+                section_resume_title: "Muat Turun Resume Saya",
+                download_resume: "Muat Turun Resume (PDF)",
+                skills_title: "Kemahiran Teknikal",
+                frontend_title: "Bahasa & Web",
+                backend_title: "Pangkalan Data & BI",
+                cloud_security_title: "Awan & Keselamatan",
+                tools_title: "Alatan & Amalan",
+                it_support_title: "Sokongan IT & Perniagaan",
+                projects_title: "Projek Pilihan",
+                cyber_patrol_title: "Cyber Patrol",
+                cyber_patrol_description: "Projek Tahun Akhir BSc (Gred A). Aplikasi mudah alih pendidikan keselamatan siber menggunakan Flutter, Laravel, dan MySQL.",
+                nasi_kandar_title: "Nasi Kandar WAP",
+                nasi_kandar_description: "PWA penghantaran makanan pelbagai bahasa dengan chatbot Arab/Melayu/Inggeris dan suapan artikel API setiap 5 jam.",
+                hxred_wallet_title: "Sistem Dompet Hxred",
+                hxred_wallet_description: "E-dompet pendidikan dengan penjejakan bajet masa nyata, integrasi gerbang pembayaran, dan analitik perbelanjaan.",
+                ngo_project_title: "Projek NGO (Ngoo)",
+                ngo_project_description: "Platform pengurusan organisasi bukan untung dengan keselamatan backend dan prestasi yang dipertingkatkan.",
+                library_management_title: "Sistem Pengurusan Perpustakaan",
+                library_management_description: "Sistem cekap untuk mengurus buku perpustakaan, rekod pengguna, dan aliran kerja peminjaman.",
+                sdg_project_title: "Aplikasi reThink SDG",
+                sdg_project_description: "Aplikasi mudah alih untuk mempromosi dan menjual produk boleh guna semula selaras dengan SDG PBB.",
+                dayul_project_title: "Akademi Bola Sepak Dayul",
+                dayul_project_description: "Platform pengurusan akademi & stadium pelbagai peranan yang menampilkan portal khusus untuk pemain (latihan), penonton (perlawanan & tiket), dan pihak pengurusan.",
+                work_experience_title: "Garis Masa Pengalaman",
+                ecommerce_admin_title: "Pentadbir Laman E-Dagang (Sambilan)",
+                ecommerce_admin_year: "2022 – 2023",
+                ecommerce_admin_description: "Mengurus inventori, sokongan pelanggan, dan kempen pemasaran; meningkatkan jualan melalui strategi media sosial.",
+                ict_tutor_title: "Tutor ICT Dalam Talian (Sambilan)",
+                ict_tutor_year: "2021",
+                ict_tutor_description: "Menyampaikan sesi latihan maya mengenai asas IT dan alatan produktiviti secara jelas dan interaktif.",
+                graphics_designer_title: "Pereka Grafik (Sambilan)",
+                graphics_designer_year: "2019 – 2021",
+                graphics_designer_description: "Mereka bentuk visual penjenamaan dan pemasaran yang meningkatkan penglibatan media sosial.",
+                certificates_title: "Sijil & Anugerah",
+                contact_title: "Hubungi Saya",
+                contact_name_label: "Nama Anda",
+                contact_name_placeholder: "Masukkan nama anda",
+                contact_email_label: "Alamat E-mel",
+                contact_email_placeholder: "anda@contoh.com",
+                contact_subject_label: "Subjek",
+                contact_subject_placeholder: "Apa yang ingin anda bincangkan?",
+                contact_message_label: "Mesej",
+                contact_message_placeholder: "Tulis mesej anda di sini...",
+                contact_submit_button: "<i class=\"fas fa-paper-plane me-2\"></i>Hantar Mesej",
+                footer_quick_links_title: "Pautan Pantas",
+                footer_link_about: "Tentang Saya",
+                footer_link_skills: "Kemahiran",
+                footer_link_projects: "Projek",
+                footer_link_work_experince: "Pengalaman",
+                footer_link_certificates: "Sijil & Anugerah",
+                footer_link_contact: "Hubungi"
+            },
+            sp: {
+                brand: "Raju Ahmed",
+                nav_intro: "Inicio",
+                nav_about: "Sobre mí",
+                nav_resume: "Currículum",
+                nav_skills: "Habilidades",
+                nav_projects: "Proyectos",
+                nav_experience: "Experiencia",
+                nav_certificates: "Certificados",
+                nav_contact: "Contacto",
+                nav_language: "Español",
+                lang_english: "English",
+                lang_bangla: "বাংলা",
+                lang_malay: "Bahasa Melayu",
+                lang_spanish: "Español",
+                banner_title: "Hola, soy <span class=\"text-gradient\">Raju Ahmed</span>",
+                banner_description: "Graduado en MSc en Tecnología de la Información (Mérito) por UWE Bristol y BSc 2:1 por Taylor's University. Desarrollo aplicaciones web full-stack escalables, APIs RESTful, sistemas backend seguros y paneles de BI interactivos.",
+                banner_projects_button: "<i class=\"fas fa-rocket me-2\"></i>Ver Proyectos",
+                banner_button: "<i class=\"fas fa-paper-plane me-2\"></i>Conectemos",
+                about_title: "Sobre Mí",
+                about_paragraph_1: "Soy graduado en <strong>MSc en Tecnología de la Información (Mérito)</strong> por la University of the West of England, Bristol, con un <strong>BSc en TI (Inteligencia de Negocios y Analítica) 2:1</strong> por Taylor's University (<strong>Lista del Decano 3&times;</strong>).",
+                about_paragraph_2: "Con unas prácticas de Ingeniería de Software de 16 semanas finalizadas con <strong>Nota A (Distinción)</strong>, he creado aplicaciones web full-stack, APIs RESTful e integraciones de pago con React, Next.js, PHP/Laravel, JavaScript y SQL. También tengo experiencia en Power BI, Tableau, AWS y ciberseguridad.",
+                section_resume_title: "Descarga mi Currículum",
+                download_resume: "Descargar Currículum (PDF)",
+                skills_title: "Habilidades Técnicas",
+                frontend_title: "Lenguajes y Web",
+                backend_title: "Bases de Datos y BI",
+                cloud_security_title: "Nube y Seguridad",
+                tools_title: "Herramientas y Prácticas",
+                it_support_title: "Soporte TI y Negocio",
+                projects_title: "Proyectos Destacados",
+                cyber_patrol_title: "Cyber Patrol",
+                cyber_patrol_description: "Proyecto final de BSc (Nota A). App móvil gamificada de ciberseguridad para adolescentes con Flutter, Laravel y MySQL.",
+                nasi_kandar_title: "Nasi Kandar WAP",
+                nasi_kandar_description: "PWA multilingüe de entrega de comida con chatbot en árabe/malayo/inglés y noticias por API actualizadas cada 5 horas.",
+                hxred_wallet_title: "Sistema Hxred Wallet",
+                hxred_wallet_description: "Billetera digital educativa con seguimiento de presupuesto en tiempo real, pasarela de pago y análisis de gastos.",
+                ngo_project_title: "Proyecto ONG (Ngoo)",
+                ngo_project_description: "Plataforma de gestión para organizaciones sin fines de lucro con seguridad backend y rendimiento optimizados.",
+                library_management_title: "Sistema de Gestión Bibliotecaria",
+                library_management_description: "Sistema eficiente para gestionar libros, registros de usuarios y procesos de préstamo.",
+                sdg_project_title: "App reThink SDG",
+                sdg_project_description: "Aplicación móvil dedicada a promover y vender productos reutilizables alineados con los ODS de la ONU.",
+                dayul_project_title: "Academia de Fútbol Dayul",
+                dayul_project_description: "Plataforma de gestión de academia y estadio con múltiples roles y portales dedicados para jugadores (entrenamiento), espectadores (partidos y entradas) y administración.",
+                work_experience_title: "Trayectoria Profesional",
+                ecommerce_admin_title: "Administrador de E-Commerce (Medio Tiempo)",
+                ecommerce_admin_year: "2022 – 2023",
+                ecommerce_admin_description: "Gestioné inventario, atención al cliente y campañas de marketing; incrementé las ventas mediante estrategias en redes sociales.",
+                ict_tutor_title: "Tutor TIC en Línea (Medio Tiempo)",
+                ict_tutor_year: "2021",
+                ict_tutor_description: "Impartí sesiones virtuales sobre fundamentos de TI y herramientas de productividad con guía clara e interactiva.",
+                graphics_designer_title: "Diseñador Gráfico (Medio Tiempo)",
+                graphics_designer_year: "2019 – 2021",
+                graphics_designer_description: "Diseñé piezas de marca y marketing que impulsaron la participación en redes sociales.",
+                certificates_title: "Certificaciones y Reconocimientos",
+                contact_title: "Contáctame",
+                contact_name_label: "Tu Nombre",
+                contact_name_placeholder: "Ingresa tu nombre",
+                contact_email_label: "Correo Electrónico",
+                contact_email_placeholder: "tu@ejemplo.com",
+                contact_subject_label: "Asunto",
+                contact_subject_placeholder: "¿Sobre qué te gustaría hablar?",
+                contact_message_label: "Mensaje",
+                contact_message_placeholder: "Escribe tu mensaje aquí...",
+                contact_submit_button: "<i class=\"fas fa-paper-plane me-2\"></i>Enviar Mensaje",
+                footer_quick_links_title: "Enlaces Rápidos",
+                footer_link_about: "Sobre Mí",
+                footer_link_skills: "Habilidades",
+                footer_link_projects: "Proyectos",
+                footer_link_work_experince: "Experiencia",
+                footer_link_certificates: "Certificados y Honores",
+                footer_link_contact: "Contacto"
+            }
+        };
+
+        function switchLanguage(lang) {
+            const dict = translations[lang] || translations.en;
+
+            document.querySelectorAll('[data-translate]').forEach(el => {
+                const key = el.getAttribute('data-translate');
+                if (dict[key] !== undefined) {
+                    el.innerHTML = dict[key];
+                }
+            });
+
+            document.querySelectorAll('[data-translate-placeholder]').forEach(el => {
+                const key = el.getAttribute('data-translate-placeholder');
+                if (dict[key] !== undefined) {
+                    el.setAttribute('placeholder', dict[key]);
+                }
+            });
+
+            document.documentElement.lang = lang === 'mal' ? 'ms' : (lang === 'sp' ? 'es' : lang);
+            localStorage.setItem('portfolio_lang', lang);
+        }
+
+        // Apply saved language preference on load
+        document.addEventListener('DOMContentLoaded', () => {
+            const savedLang = localStorage.getItem('portfolio_lang') || 'en';
+            switchLanguage(savedLang);
+        });
+    </script>
+</body>
+</html>
